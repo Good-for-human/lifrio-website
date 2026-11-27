@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lifrio | Brand palette</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=orange-dot">
+  <link rel="apple-touch-icon" href="media/lifrio-mark.png?v=orange-dot">
+  <link rel="stylesheet" href="brand-colors.css">
+  <style>
+    @font-face { font-family: Instrument; src: url(media/instrument-serif.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: DM; src: url(media/dm-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.5 DM, sans-serif; }
+    main { width: min(1100px, calc(100% - 2.5rem)); margin: 2.5rem auto; }
+    header { background: var(--brand-night); color: var(--paper); border-radius: .5rem; padding: clamp(1.5rem, 5vw, 3.5rem); }
+    h1 { font: 400 clamp(3.5rem, 8vw, 7rem)/.92 Instrument, Georgia, serif; letter-spacing: -.035em; margin: .5rem 0 1rem; }
+    h1 span { color: var(--accent-orange); }
+    header p { margin: 0; }
+    h2 { font: 400 2.15rem/1.1 Instrument, Georgia, serif; margin: 1.65rem 0 .75rem; }
+    ul { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; }
+    @media (max-width: 720px) { ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    li { min-width: 0; padding: .85rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .swatch { min-height: 3rem; border: 1px solid #101d1826; border-radius: .25rem; background: var(--swatch); margin-bottom: .55rem; }
+    .primary .swatch { min-height: 6rem; }
+    li strong, li code, li small { display: block; }
+    li code { font: .82rem/1.5 Consolas, monospace; }
+    li small { color: var(--soft); margin-top: .32rem; line-height: 1.35; }
+    .logo-preview { display: grid; grid-template-columns: auto 1fr 1fr; gap: .7rem; margin-bottom: .75rem; }
+    .logo-preview figure { margin: 0; display: grid; place-items: center; min-height: 7rem; padding: .85rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .logo-preview figure:last-child { background: var(--brand-night); border-color: var(--brand-night); }
+    .logo-preview img { display: block; max-width: 100%; height: auto; }
+    @media (max-width: 420px) {
+      .logo-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .logo-preview figure { min-height: 4.5rem; padding: .5rem; }
+    }
+    .logo-downloads { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; }
+    .logo-downloads a { display: inline-flex; align-items: center; min-height: 44px; color: var(--pine); text-underline-offset: .25em; }
+    footer { border-top: 1px solid var(--line); margin-top: 1.4rem; padding-top: .85rem; display: flex; justify-content: space-between; gap: .8rem 2rem; flex-wrap: wrap; }
+    footer a { color: var(--pine); text-underline-offset: .25em; }
+    footer p { margin: 0; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="index.html" aria-label="Lifrio home"><img src="lifrio-logo-light.svg?v=orange-dot" width="120" height="35" alt=""></a><h1>Brand palette<span>.</span></h1><p>Forest green sets the tone. Bright orange marks key actions and changes.</p></header>
+    <section aria-labelledby="logo">
+      <h2 id="logo">Logo</h2>
+      <div class="logo-preview">
+        <figure><img src="mark.svg?v=orange-dot" width="64" height="64" alt="Lifrio symbol with an orange dot"></figure>
+        <figure><img src="lifrio-logo.svg?v=orange-dot" width="144" height="42" alt="Lifrio logo for light backgrounds"></figure>
+        <figure><img src="lifrio-logo-light.svg?v=orange-dot" width="144" height="42" alt="Lifrio logo for dark backgrounds"></figure>
+      </div>
+      <div class="logo-downloads">
+        <a href="mark.svg?v=orange-dot" download="lifrio-mark.svg">Symbol SVG</a>
+        <a href="media/lifrio-mark.png" download>Symbol PNG · 512 px</a>
+        <a href="lifrio-logo.svg?v=orange-dot" download="lifrio-logo.svg">Light-background logo SVG</a>
+        <a href="lifrio-logo-light.svg?v=orange-dot" download="lifrio-logo-light.svg">Dark-background logo SVG</a>
+      </div>
+    </section>
+    <section aria-labelledby="core">
+      <h2 id="core">Core colors</h2>
+      <ul class="primary">
+        <li style="--swatch:var(--pine)"><div class="swatch"></div><strong>Forest</strong><code data-token="--pine"></code><small>Headings, controls and chart lines</small></li>
+        <li style="--swatch:var(--accent-orange)"><div class="swatch"></div><strong>Signal Orange</strong><code data-token="--accent-orange"></code><small>Primary action, dark-surface title punctuation and active markers</small></li>
+        <li style="--swatch:var(--brand-night)"><div class="swatch"></div><strong>Night</strong><code data-token="--brand-night"></code><small>Dark sections and text on orange</small></li>
+        <li style="--swatch:var(--paper)"><div class="swatch"></div><strong>Paper</strong><code data-token="--paper"></code><small>Main light surface</small></li>
+      </ul>
+    </section>
+    <section aria-labelledby="support">
+      <h2 id="support">Surfaces, text and states</h2>
+      <ul>
+        <li style="--swatch:var(--canvas)"><div class="swatch"></div><strong>Sage</strong><code data-token="--canvas"></code><small>Secondary surface</small></li>
+        <li style="--swatch:var(--ink)"><div class="swatch"></div><strong>Ink</strong><code data-token="--ink"></code><small>Body text</small></li>
+        <li style="--swatch:var(--soft)"><div class="swatch"></div><strong>Muted Ink</strong><code data-token="--soft"></code><small>Secondary text</small></li>
+        <li style="--swatch:var(--line)"><div class="swatch"></div><strong>Divider</strong><code data-token="--line"></code><small>Hairlines and borders</small></li>
+        <li style="--swatch:var(--accent-orange-hover)"><div class="swatch"></div><strong>Orange Hover</strong><code data-token="--accent-orange-hover"></code><small>Primary action on hover</small></li>
+        <li style="--swatch:var(--accent-orange-on-light)"><div class="swatch"></div><strong>Orange on Light</strong><code data-token="--accent-orange-on-light"></code><small>Large punctuation and graphic accents on light surfaces</small></li>
+        <li style="--swatch:var(--accent-orange-ink)"><div class="swatch"></div><strong>Orange Ink</strong><code data-token="--accent-orange-ink"></code><small>Small accent text and high-contrast strokes on light surfaces</small></li>
+      </ul>
+    </section>
+    <footer>
+      <p>Night on Signal Orange · 6.60:1<br>Orange Ink on Paper · 6.63:1</p>
+      <a href="brand-colors.css" download>Download CSS color tokens</a>
+    </footer>
+  </main>
+  <script>
+    const colors = getComputedStyle(document.documentElement);
+    document.querySelectorAll("[data-token]").forEach(code => {
+      const token = code.dataset.token;
+      code.textContent = colors.getPropertyValue(token).trim().toUpperCase();
+      code.title = token;
+    });
+  </script>
+</body>
+</html>

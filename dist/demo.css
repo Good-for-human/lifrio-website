@@ -1,0 +1,136 @@
+.lf-practice {
+  --practice-forest: #183e32;
+  --practice-muted: #51645a;
+  --practice-sand: #e3e9d9;
+  --practice-accent: var(--accent-orange-ink);
+  color: var(--practice-forest);
+  background: #f7f7f0;
+  padding: clamp(5rem, 9vw, 9rem) max(6vw, 1.3rem);
+  scroll-margin-top: 4.5rem;
+}
+.lf-practice *, .lf-practice *::before, .lf-practice *::after { box-sizing: border-box; }
+.lf-practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  grid-template-areas: "intro stage" "controls stage";
+  align-items: start;
+  gap: 2rem clamp(3rem, 8vw, 9rem);
+  max-width: 1160px;
+  margin: auto;
+}
+.lf-practice-intro { grid-area: intro; align-self: end; }
+.lf-practice-intro h2 {
+  font-size: clamp(3rem, 5.6vw, 6rem);
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -.062em;
+  margin: 0 0 1.3rem;
+  text-wrap: balance;
+}
+.lf-practice-intro p {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  color: var(--practice-muted);
+  line-height: 1.55;
+  max-width: 35ch;
+  margin: 0;
+}
+.lf-practice-stage {
+  grid-area: stage;
+  min-height: 28rem;
+  height: 100%;
+  padding: clamp(1.5rem, 4vw, 3.2rem) 1rem;
+  background: var(--practice-sand);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lf-practice-dial { width: min(100%, 25rem); aspect-ratio: 300/214; position: relative; }
+.lf-practice-dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lf-practice-arc, .lf-practice-ticks { stroke: #8b9b84; stroke-width: .8; }
+.lf-practice-ticks .major { stroke: #4f6956; stroke-width: 1.3; }
+.lf-practice-pointer { fill: var(--practice-forest); stroke: var(--practice-sand); stroke-width: 2; }
+.lf-practice-figure {
+  width: 54%; aspect-ratio: 1; position: absolute; left: 23%; bottom: -1%;
+  background: url("media/seated-forward.svg") center/contain no-repeat;
+}
+.lf-practice-stage[data-axis="side"] .lf-practice-figure:not(.pose-ready) { background-image: url("media/seated-side.svg"); }
+.lf-practice-reading { display: grid; justify-items: center; gap: .4rem; margin-top: .5rem; }
+.lf-practice-angle {
+  font: inherit;
+  font-size: clamp(3.2rem, 5vw, 5.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+}
+.lf-practice-reading > [data-practice-direction] { font-size: .94rem; color: var(--practice-muted); }
+.lf-practice-condition {
+  display: inline-flex; align-items: center; gap: .45rem; margin-top: .4rem;
+  font-size: .85rem; font-weight: 600; color: var(--practice-accent);
+}
+.lf-practice-condition::before { content: ""; width: .4rem; height: .4rem; background: currentColor; border-radius: 50%; }
+.lf-practice-stage[data-state="in"] .lf-practice-condition { color: #21634d; }
+.lf-practice-stage[data-state="nudged"] .lf-practice-condition::before { animation: lf-practice-pulse .45s ease-out 2; }
+@keyframes lf-practice-pulse { 65% { box-shadow: 0 0 0 .4rem #8a4c302f; } }
+.lf-practice-controls { grid-area: controls; width: 100%; max-width: 27rem; }
+.lf-practice button, .lf-practice input { font: inherit; }
+.lf-practice button { color: var(--practice-forest); cursor: pointer; }
+.lf-practice-layout + .lf-practice-layout,.spine-note { margin-top:clamp(3rem,7vw,7rem); padding-top:clamp(2.5rem,5vw,5rem); border-top:1px solid var(--line); }
+.pose-view { display:block; color:var(--practice-muted); font-size:.9rem; margin-bottom:.85rem; }
+.lf-practice-intro h3,.lf-practice-intro h2 { font:400 clamp(3rem,5.6vw,6rem)/.98 var(--serif); letter-spacing:-.04em; margin:0 0 1.2rem; }
+.spine-note { display:grid; grid-template-columns:minmax(0,.58fr) minmax(0,1fr); gap:clamp(2rem,5vw,5rem); max-width:1160px; margin-inline:auto; align-items:center; }
+.spine-note h3 { font:400 clamp(2.3rem,4.5vw,4.4rem)/1.03 var(--serif); margin-bottom:.85rem; }
+.spine-note p { max-width:44ch; line-height:1.55; color:var(--practice-muted); }
+.spine-note a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.25em; font-size:.9rem; }
+.spine-plate { background:var(--practice-sand); padding:1.4rem 1rem 1rem; border-radius:6px; text-align:center; }
+.spine-plate svg { display:block; height:clamp(12rem,17vw,17rem); max-width:100%; margin:0 auto .65rem; }
+.spine-plate figcaption { font-size:.82rem; color:var(--practice-muted); }
+.lf-practice-slider { margin: 1.65rem 0 .5rem; }
+.lf-practice-extents { display: flex; justify-content: space-between; gap: 1rem; color: var(--practice-muted); font-size: .875rem; }
+.lf-practice-slider input {
+  --slider-fill: 50%;
+  display: block; width: 100%; margin: 0; height: 2.75rem; padding: 0; border: 0;
+  appearance: none; background: transparent; accent-color: var(--practice-forest); cursor: pointer;
+}
+.lf-practice-slider input::-webkit-slider-runnable-track {
+  height: 3px; border-radius: 2px;
+  background: linear-gradient(to right, var(--practice-forest) var(--slider-fill), #b6c3b4 var(--slider-fill));
+}
+.lf-practice-slider input::-moz-range-track { height: 3px; background: #b6c3b4; border-radius: 2px; }
+.lf-practice-slider input::-moz-range-progress { height: 3px; background: var(--practice-forest); }
+.lf-practice-slider input::-webkit-slider-thumb {
+  appearance: none; width: 1.42rem; height: 1.42rem; margin-top: calc(1.5px - .71rem);
+  border-radius: 50%; background: var(--practice-forest); border: 3px solid #f7f7f0;
+  box-shadow: 0 0 0 1px var(--practice-forest);
+}
+.lf-practice-slider input::-moz-range-thumb {
+  width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--practice-forest); border: 3px solid #f7f7f0;
+  box-shadow: 0 0 0 1px var(--practice-forest);
+}
+.lf-practice .lf-practice-baseline {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .15rem;
+  background: none; border: 0; font-size: .95rem; font-weight: 600; text-align: start;
+}
+.lf-practice .lf-practice-baseline:hover { text-decoration: underline; text-underline-offset: .25em; }
+.lf-practice button:focus-visible, .lf-practice input:focus-visible { outline: 2px solid var(--practice-accent); outline-offset: 3px; }
+.lf-practice-note { margin: .75rem 0 0; color: var(--practice-muted); font-size: .875rem; line-height: 1.5; max-width: 43ch; }
+.lf-practice-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media (max-width: 720px) {
+  .spine-note { grid-template-columns:1fr; max-width:33rem; gap:1rem; }
+  .spine-plate { grid-row:2; }
+  .lf-practice-layout { max-width: 33rem; grid-template-columns: 1fr; grid-template-areas: "intro" "stage" "controls"; gap: 1.65rem; }
+  .lf-practice-intro h2 { margin-bottom: .85rem; }
+  .lf-practice-intro p, .lf-practice-controls { max-width: none; }
+  .lf-practice-stage { min-height: 0; padding: .15rem 1rem 1.3rem; }
+  .lf-practice-dial { width: min(90%, 16.5rem); }
+  .lf-practice-reading { margin-top: .5rem; gap: .2rem; }
+  .lf-practice-slider { margin-top: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-practice *, .lf-practice *::before { animation: none !important; transition: none !important; }
+}

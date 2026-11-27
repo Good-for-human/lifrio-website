@@ -1,0 +1,11 @@
+/.firebase/
+/.openai/
+/design-source/
+/dist/.taste-skill/
+/.firebaserc
+.env
+.env.*
+*-debug.log
+node_modules/
+.DS_Store
+Thumbs.db

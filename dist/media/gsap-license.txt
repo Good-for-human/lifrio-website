@@ -1,0 +1,7 @@
+GSAP 3.15.0
+Copyright 2026, GreenSock. All rights reserved.
+
+Distributed under the GreenSock Standard No Charge license.
+The publisher's full license terms are available at https://gsap.com/community/standard-license/.
+
+Official release source: https://github.com/greensock/GSAP/tree/3.15.0

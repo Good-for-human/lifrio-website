@@ -1,0 +1,96 @@
+.wear-story,.nudge-inner,.app-heading,.study-header {display:grid;align-items:center;gap:clamp(2rem,6vw,7rem)}
+.wear-story{grid-template-columns:1.25fr 1fr;padding-block:clamp(3rem,7vw,7rem)}
+.wear-story figure{overflow:hidden;border-radius:5px;background:#dde3d6}
+.wear-story img{display:block;width:100%;height:auto;aspect-ratio:1.42;object-fit:cover}
+.wear-story h2,.study-header h2,.nudge-story h2,.app-heading h2{font:400 clamp(3.25rem,6.5vw,7rem)/.96 var(--serif);letter-spacing:-.04em;margin:0}
+.wear-story em,.app-heading em{font-weight:400}
+.wear-story p,.study-header p,.app-heading p,.nudge-story p{font:400 clamp(1rem,1.2vw,1.2rem)/1.5 var(--sans);max-width:36ch;text-wrap:pretty;color:var(--soft)}
+.wear-story p,.nudge-story p{margin-top:1.2rem}
+.lf-practice{background:#eff1e7;padding:clamp(3.25rem,6vw,6.5rem) 0;scroll-margin-top:0}
+.posture-study{width:min(87.5%,1376px);margin:auto}
+.study-header,.app-heading{grid-template-columns:1.15fr .85fr;align-items:end;margin-bottom:clamp(1.9rem,4vw,4.2rem)}
+.lf-practice-figure svg{width:100%;height:100%;display:block}
+.lf-practice-figure.pose-ready{background-image:none}
+.spine-note{display:flex;max-width:none;gap:1.7rem;padding:1.65rem 0 0;margin-top:2rem;align-items:center}
+.spine-note .spine-plate{background:transparent;padding:0;flex:0 0 6rem}
+.spine-plate svg{height:7.5rem;margin:0 auto}
+.spine-plate figcaption{display:none}
+.spine-note h3{margin:0 0 .45rem;font:500 1.22rem/1.25 var(--sans);letter-spacing:-.025em}
+.spine-note p{max-width:65ch;font-size:.96rem}
+.spine-note a{min-height:42px}
+.nudge-story{color:#f2f2df;background:#213f34}
+.nudge-inner{grid-template-columns:1fr 1fr;padding-block:clamp(2.9rem,5vw,5.5rem)}
+.nudge-story h2{font-size:clamp(2.7rem,4.5vw,5rem)}
+.nudge-story p{color:#d5e0ce}
+.cue figcaption,.cue-ends{display:flex;justify-content:space-between;gap:1rem;color:#dfe7d3;font-size:.86rem}
+.cue figcaption b{font-weight:500}
+.cue svg{display:block;width:100%;height:58px;margin:.5rem 0}
+.cue-guide{stroke:#748575;stroke-width:1;fill:none}
+.cue-trace{stroke:#e0e8a9;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.app-story{background:#e7ebe0;padding-block:clamp(3.5rem,6vw,7rem)}
+.app-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3.1vw,4rem)}
+.screen-link{position:relative;display:grid;place-items:center;padding:clamp(.8rem,1.8vw,2rem);background:#d0d9c7;border-radius:5px;min-width:0}
+.screen-link img{display:block;width:auto;height:clamp(300px,29vw,485px);max-width:100%;object-fit:contain;border-radius:10px;box-shadow:0 2px 9px #183e321c}
+.screen-link .screen-expand{position:absolute;right:.5rem;bottom:.5rem;border-radius:50%;background:#f4f6ec;color:#213d32;display:grid;place-items:center;width:28px;height:28px;font:1.1rem var(--sans)}
+.app-scenes figcaption{padding:1.1rem 0 0}
+.app-scenes h3{font-size:clamp(1.8rem,2.35vw,2.65rem)}
+.app-scenes figcaption p,.journal-content .world-intro>p{max-width:39ch;color:var(--soft);font-size:1rem;line-height:1.5}
+.travel-journal{border-block:1px solid #b5c1b2;margin-top:clamp(2rem,4vw,4rem)}
+.travel-journal summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:550}
+.journal-content.world{padding:1.25rem 0 2.5rem}
+#screen-viewer{background:#f3f4ed;color:var(--ink);border:0;border-radius:12px;padding:.6rem;max-width:94vw;max-height:94dvh}
+#screen-viewer::backdrop{background:#102017d6}
+#screen-viewer[open]{display:grid;gap:.45rem;justify-items:end}
+#screen-viewer button{font:500 .95rem var(--sans);min-height:44px;padding:0 1rem;background:transparent;border:1px solid #bec9ba;border-radius:24px}
+#screen-viewer img{display:block;max-width:85vw;max-height:calc(92dvh - 76px);width:auto;height:auto;border-radius:6px}
+@media(max-width:800px){.app-scenes{gap:1.25rem}.screen-link{padding:.7rem}.screen-link img{height:auto;width:100%;max-height:420px}.app-scenes h3{font-size:1.9rem}}
+@media(max-width:720px){
+ .wear-story,.study-header,.nudge-inner,.app-heading{grid-template-columns:1fr;gap:1.25rem}
+ .wear-story figure{grid-row:2}.wear-story h2 br,.app-heading h2 br{display:none}
+ .wear-story p,.nudge-story p{margin-top:.7rem}
+ .posture-study{width:89%}
+ .spine-note{gap:.8rem;align-items:start}.spine-note .spine-plate{flex-basis:3.5rem}.spine-plate svg{height:auto;width:100%}
+ .app-scenes{display:grid;grid-template-columns:1fr;gap:1.5rem}
+ .app-scenes figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:1.1rem;align-items:center}
+ .app-scenes figcaption{padding:0}.app-scenes h3{font-size:clamp(1.6rem,6vw,2.3rem)}
+ .app-scenes figcaption p{font-size:.95rem}.screen-link .screen-expand{width:22px;height:22px;font-size:.9rem}
+ .app-heading h2 em::before,.wear-story h2 em::before{content:" "}
+}
+.uv-area{fill:#b9cba9;opacity:.42;stroke:none}
+.uv-clock-labels{font:11px var(--sans);fill:#4c6152}
+@media(max-width:720px){.uv-clock-labels{font-size:16px}.uv-axis{font-size:17px}}
+.pose-demo .lf-practice-layout {
+  max-width: none;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "stage views" "stage controls";
+  gap: .8rem clamp(1.75rem,5vw,5rem);
+}
+.pose-demo .lf-practice-stage {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1.65fr) minmax(94px,1fr);
+  gap: .6rem;
+  padding: 1rem;
+}
+.pose-demo .lf-practice-dial { width: 100%; }
+.pose-demo .lf-practice-reading { justify-items: start; margin: 0; }
+.pose-demo .lf-practice-controls { max-width: none; }
+.pose-demo .lf-practice-slider { margin-top: .6rem; }
+.posture-views { grid-area: views; display: flex; gap: .5rem; flex-wrap: wrap; }
+.posture-views button { min-height: 44px; padding: .5rem 1rem; background: transparent; border: 1px solid #819487; border-radius: 24px; }
+.posture-views button[aria-pressed="true"] { background: var(--practice-forest); color: #fff; border-color: var(--practice-forest); }
+.posture-reminder { margin-top: .7rem; padding: .8rem 0 0; border-top: 1px solid var(--line); }
+.reminder-label { display: flex; justify-content: space-between; gap: .5rem; }
+.reminder-label span, .posture-reminder p { color: var(--practice-muted); font-size: .875rem; }
+@media (max-width: 720px) {
+  .pose-demo .lf-practice-layout {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "views" "stage" "controls";
+  }
+}
+.posture-faq { margin-top: 1.4rem; border-top: 1px solid var(--line); }
+.posture-faq summary { min-height: 44px; padding-block: .7rem; cursor: pointer; }
+.posture-faq p { max-width: 60ch; color: var(--practice-muted); }
+.posture-faq a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }

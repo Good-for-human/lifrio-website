@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101d18">
+  <title>Lifrio | Life Looks Good on You.</title>
+  <meta name="description" content="Meet Cadence, Lifrio’s flagship posture and UV sensor. See the black and silver device, explore removable case concepts and try a gentle posture reminder.">
+  <meta property="og:title" content="Lifrio | Life Looks Good on You.">
+  <meta property="og:site_name" content="Lifrio">
+  <meta property="og:description" content="Meet Lifrio Cadence, a small wearable with gentle posture reminders and UV awareness for everyday life.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lifrio.com/media/social-life-looks-good.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The black Lifrio Cadence sensor beside the words Life Looks Good on You.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lifrio | Life Looks Good on You.">
+  <meta name="twitter:image" content="https://lifrio.com/media/social-life-looks-good.jpg">
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=orange-dot">
+  <link rel="apple-touch-icon" href="media/lifrio-mark.png?v=orange-dot">
+  <link rel="preload" href="media/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="brand-colors.css"><link rel="stylesheet" href="site.css?v=bright-orange">
+  <link rel="stylesheet" href="demo.css?v=bright-orange">
+  <link rel="stylesheet" href="film-story.css?v=nudge-ring">
+  <link rel="stylesheet" href="finishes.css?v=trace-layout">
+  <link rel="stylesheet" href="media-story.css?v=clean-captions"><link rel="stylesheet" href="chapter-layout.css?v=pinned-title-daylight-focus">
+  <script src="media/gsap.min.js" defer></script>
+  <script src="site.js?v=touch-flow" defer></script>
+  <script src="posture.js?v=two-tilt-reminders" defer></script>
+  <script src="demo.js?v=daylight-illustration-motion" defer></script>
+
+  <script src="media-story.js?v=app-recordings" defer></script>
+  <script src="wheel-story.js?v=case-backdrops" defer></script>
+  <script src="finishes.js?v=case-backdrops" defer></script>
+  <link rel="stylesheet" href="reservation.css?v=waitlist-region">
+  <script src="reservation.js?v=waitlist-region" type="module"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sprig" viewBox="0 0 32 32"><path d="M5 28c7-1 14-6 18-16M13 23C5 22 3 15 4 10c7 0 12 4 12 10M17 17C15 9 20 3 28 2c1 9-3 15-11 15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 4.5c3.1-.95 5.75-.6 8 1.5 2.25-2.1 4.9-2.45 8-1.5V19c-3.15-.9-5.9-.55-8 1.25C9.9 18.45 7.15 18.1 4 19Z"/><path d="M12 6v14"/></symbol>
+    <symbol id="flip" viewBox="0 0 24 24"><path d="M4.8 8.6A8 8 0 0 1 18 6l2 2m0-5v5h-5m4.2 7.4A8 8 0 0 1 6 18l-2-2m0 5v-5h5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast nav">
+    <div class="mast-inner">
+      <a class="wordmark nav__logo" href="#top" aria-label="Lifrio home"><img src="lifrio-logo-light.svg?v=orange-dot" width="120" height="35" alt=""></a>
+      <nav class="mast-links" id="main-links" aria-label="Main navigation">
+        <a href="#film">How it works</a><a href="#uv">UV</a><a href="#lifrio-ai">The app</a><a href="#clip">Hardware</a><a href="#finishes">Cases</a>
+        <a class="mobile-investors" href="investors.html">Behind Lifrio</a>
+      </nav>
+      <a class="investor-link" href="investors.html">Behind Lifrio</a>
+      <button class="menu-button nav__toggle" type="button" aria-expanded="false" aria-controls="main-links"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+    </div>
+  </header>
+  <dialog class="reservation" id="reservation" aria-labelledby="reservation-title">
+    <button class="reservation-close" type="button" aria-label="Close waitlist form"><span aria-hidden="true">×</span></button>
+    <h2 id="reservation-title">Join the waitlist<span class="title-dot">.</span></h2>
+    <p>Leave your details and we’ll email you when Lifrio Cadence is available.</p>
+    <form class="reservation-form">
+      <label>Full name<input name="name" autocomplete="name" maxlength="100" required autofocus></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <div class="reservation-region">
+        <label for="reservation-region">Country or region</label>
+        <div class="region-picker">
+          <input id="reservation-region" name="countryOrRegion" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="reservation-region-list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search country or region" required>
+          <ul id="reservation-region-list" class="region-list" role="listbox" aria-label="Countries and regions" hidden></ul>
+          <p class="region-empty" role="status" hidden>No matching countries or regions.</p>
+        </div>
+      </div>
+      <div>
+        <div class="reservation-phone-label">
+          <label for="reservation-phone">Phone</label>
+          <details class="reservation-phone-help">
+            <summary aria-label="About the phone field">*</summary>
+            <p>Your phone number is optional.</p>
+          </details>
+        </div>
+        <input id="reservation-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+      </div>
+      <p class="reservation-error" role="alert" hidden></p>
+      <button class="btn reservation-submit" type="submit">Join the waitlist</button>
+    </form>
+    <p class="reservation-success" role="status" tabindex="-1" hidden>You’re on the waitlist. We’ll be in touch by email.</p>
+  </dialog>
+  <main id="main">
+    <section class="hero" data-film="hero-wide" data-film-version="hero-reveal" data-film-portrait="hero-portrait" data-film-label="Cadence introduction" aria-labelledby="hero-title">
+      <div class="hero-art" data-film-slot><picture>
+        <source media="(prefers-reduced-motion: no-preference) and (max-width: 680px), (prefers-reduced-motion: no-preference) and (max-width: 1000px) and (max-aspect-ratio: 1/1)" srcset="media/hero-reveal-portrait.webp">
+        <source media="(max-width: 680px), (max-width: 1000px) and (max-aspect-ratio: 1/1)" srcset="media/film-hero-mobile.webp?v=hero-reveal">
+        <source media="(prefers-reduced-motion: no-preference)" srcset="media/hero-reveal-wide.webp">
+        <img src="media/film-hero.webp?v=hero-reveal" alt="The black Cadence sensor body. A small status light, a UV window and a round button sit on its curved face." fetchpriority="high" width="1280" height="720">
+      </picture></div>
+      <div class="hero-content">
+        <span class="hero-label">Lifrio Cadence</span>
+        <h1 id="hero-title">Life Looks Good<br> <em>on You<span class="title-dot">.</span></em></h1>
+        <p>A collar clip for gentle posture reminders and UV awareness.</p>
+        <button class="btn btn-light waitlist-trigger" type="button" aria-haspopup="dialog" aria-controls="reservation">Join the waitlist</button>
+      </div>
+    </section>
+
+    <section id="film" aria-labelledby="wear-title"><div class="wear-story wrap">
+      <figure id="film-wear" data-film="wearing-guide-sun-sweep" data-film-label="Three ways to wear Cadence"><img src="media/story-wear-real.webp" width="1296" height="972" alt="Three Cadence placements side by side: back collar, front collar, and posture brace." loading="lazy"></figure>
+      <div><h2 id="wear-title">Three ways to<br> <em>wear Cadence<span class="title-dot">.</span></em></h2><div class="wear-positions" role="group" aria-label="Wearing guide chapters"><button type="button" data-placement="0" aria-pressed="true">Three ways to wear</button><button type="button" data-placement="1" aria-pressed="false">UV at the sensor</button></div><p>Clip Cadence on vertically, round button down and UV window exposed. After changing its position, sit comfortably and reset your baseline in the app.</p></div>
+    </div></section>
+    <section class="lf-practice" id="practice" aria-labelledby="practice-title">
+      <div class="posture-study" id="film-sense">
+        <div class="pose-demo">
+  <article class="lf-practice-layout" data-posture aria-label="Interactive posture guide">
+      <header class="study-header"><h2 id="practice-title">How you lean<span class="title-dot">.</span></h2><p>Scroll to see both reminders, or try the slider.</p></header>
+      <div class="posture-views" role="group" aria-label="Posture view">
+        <button type="button" data-axis-choice="forward" aria-pressed="true">Forward tilt</button>
+        <button type="button" data-axis-choice="side" aria-pressed="false">Side tilt</button>
+      </div>
+    <div class="lf-practice-stage" data-state="in">
+      <div class="lf-practice-dial" aria-hidden="true">
+        <svg class="lf-practice-scale" viewBox="0 0 300 220" fill="none" focusable="false">
+          <path class="lf-practice-arc" d="M33 130 A135 135 0 0 1 267 130" />
+          <g class="lf-practice-ticks"></g>
+          <g class="lf-practice-pointer" transform="rotate(0 150 197.5)">
+            <circle cx="150" cy="62.5" r="5.5" />
+          </g>
+        </svg>
+        <div class="lf-practice-figure"></div>
+      </div>
+      <div class="lf-practice-reading">
+        <div class="lf-practice-angle" aria-hidden="true"><span data-practice-angle>0</span><span>°</span></div>
+        <span data-practice-direction>At your baseline</span>
+        <span class="lf-practice-condition" data-practice-state>In range</span>
+        <div class="posture-reminder" id="film-respond">
+          <div class="reminder-clock" aria-hidden="true">
+            <svg viewBox="0 0 56 56" fill="none">
+              <path class="clock-crown" d="M23 5h10m-5 0v5m14 3 3-3"/>
+              <circle class="clock-track" cx="28" cy="32" r="20"/>
+              <circle class="clock-fill" cx="28" cy="32" r="20" pathLength="100" transform="rotate(-90 28 32)"/>
+            </svg>
+            <span data-reminder-seconds>3s</span>
+          </div>
+          <div class="reminder-label"><strong data-reminder-label>Ready</strong><span>Reminder delay</span></div>
+          <progress class="lf-practice-sr" max="3" value="0" aria-label="Time outside range"></progress>
+        </div>
+      </div>
+    </div>
+    <div class="lf-practice-controls">
+      <div class="lf-practice-slider">
+        <div class="lf-practice-extents" aria-hidden="true">
+          <span data-practice-start>Lean back</span><span data-practice-end>Lean forward</span>
+        </div>
+        <label class="lf-practice-sr" for="practice-lean">Move the figure</label>
+        <input id="practice-lean" type="range" min="-30" max="30" value="0" step="1" aria-valuetext="At your baseline, in range" />
+      </div>
+      <button class="lf-practice-baseline" type="button" data-practice-calibrate>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2m8 0h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2m-8 0H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+        Set this as my baseline
+      </button>
+
+      <span class="lf-practice-sr" role="status" data-practice-announce></span>
+    </div>
+  </article>
+        </div>
+        <section class="posture-library" id="posture-library" aria-labelledby="posture-library-title">
+          <header>
+            <h3 id="posture-library-title">How body alignment varies</h3>
+            <p>These illustrations show four examples of alignment. Cadence measures collar tilt for posture reminders. It is not intended to diagnose, treat or prevent medical conditions.</p>
+          </header>
+          <div class="posture-topics">
+            <article>
+              <figure class="posture-topic-art" data-posture-diagram>
+                <svg viewBox="0 0 640 480" role="img" aria-label="Rear view with unequal shoulder height, an asymmetric waist and an illustrated S-shaped spinal curve">
+                  <image href="media/posture-scoliosis-v2.webp" width="640" height="480"/>
+                  <path class="posture-guide posture-guide-light" d="M318 178V428"/>
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M318 178C323 210 356 223 355 259S285 318 287 351S320 398 315 428"/>
+                </svg>
+              </figure>
+              <h4>Scoliosis</h4>
+              <p>The spine curves sideways. One shoulder or hip may sit higher than the other.</p>
+              <a href="https://www.niams.nih.gov/health-topics/scoliosis">About scoliosis · NIH</a>
+            </article>
+            <article>
+              <figure class="posture-topic-art" data-posture-diagram>
+                <svg viewBox="0 0 640 480" role="img" aria-label="A long arc follows the rounded upper-back contour">
+                  <image href="media/posture-thoracic.webp" width="640" height="640"/>
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M247 266C182 282 119 356 123 448"/>
+                </svg>
+              </figure>
+              <h4>Hyperkyphosis</h4>
+              <p>The upper back curves forward more than usual, creating a noticeably rounded profile.</p>
+              <a href="https://www.orthoinfo.org/bodypart/back/kyphosis-roundback-of-the-spine/">About kyphosis · AAOS</a>
+            </article>
+            <article>
+              <figure class="posture-topic-art" data-posture-diagram>
+                <svg viewBox="0 0 640 480" role="img" aria-label="The ear sits forward of the vertical guide through the shoulder">
+                  <image href="media/posture-head.webp" width="640" height="640"/>
+                  <path class="posture-guide" d="M276 139V359"/>
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M276 169H370"/>
+                  <circle cx="370" cy="169" r="5" fill="#f4e4ac"/>
+                </svg>
+              </figure>
+              <h4>Forward head posture</h4>
+              <p>The head sits ahead of the shoulders. The horizontal line marks this offset.</p>
+              <a href="https://www.osha.gov/etools/computer-workstations/checklists/evaluation">Head and neck alignment · OSHA</a>
+            </article>
+            <article>
+              <figure class="posture-topic-art" data-posture-diagram>
+                <svg viewBox="0 0 640 480" role="img" aria-label="Side view showing the pelvis tipping forward and the lower back arching">
+                  <image href="media/posture-pelvic-tilt.webp" width="640" height="480"/>
+                  <path class="posture-guide posture-guide-light" d="M245 266H404"/>
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M245 266L404 301"/>
+                </svg>
+              </figure>
+              <h4>Anterior pelvic tilt</h4>
+              <p>The pelvis tips forward and the lower back can arch more.</p>
+              <a href="https://my.clevelandclinic.org/health/diseases/pelvic-tilt">About pelvic tilt · Cleveland Clinic</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
+    <section class="daylight" id="uv" aria-labelledby="daylight-title">
+      <div class="wrap daylight-layout">
+        <div class="daylight-copy">
+          <h2 id="daylight-title">From shade<br> to sunlight<span class="title-dot">.</span></h2>
+          <p>See how the UV signal changes from shade to sunlight and when a stronger reading is flagged.</p>
+          <div class="sample-options" role="group" aria-label="Explore a UV reading">
+            <button type="button" data-uv="shade" aria-pressed="true">In shade</button>
+            <button type="button" data-uv="sun" aria-pressed="false">In sunlight</button>
+          </div>
+        </div>
+        <figure class="daylight-chart uv-trace">
+          <figcaption><span id="uv-context">In shade</span><span>Example UV reading</span></figcaption>
+          <div class="uv-value" aria-live="off" aria-atomic="true"><strong id="uv-number">126</strong><span id="uv-unit">mV</span><span id="uv-time">10:02</span></div>
+          <svg class="uv-plot" viewBox="0 0 534 170" role="img" aria-label="Example UV signal in millivolts from 10:00 to 10:07, rising from shade into sunlight.">
+            <defs><clipPath id="uv-trace-clip"><rect id="uv-reveal" x="35" y="0" width="488" height="170"/></clipPath></defs>
+            <g class="uv-rules"><path d="M36 18H522M36 80H522M36 142H522"/></g>
+            <g class="uv-axis"><text x="0" y="23">800</text><text x="0" y="85">400</text><text x="13" y="146">0</text></g>
+            <g clip-path="url(#uv-trace-clip)">
+              <path class="uv-area" aria-hidden="true"/>
+              <path class="daylight-line uv-line" d="M36 127.12L105.43 125.26L174.86 122.47L244.29 123.71L313.71 108.52L383.14 67.91L452.57 39.08L522 33.5"/>
+            </g>
+            <g id="uv-marker" transform="translate(174.86 122.47)"><path id="uv-guide" d="M0 -104.47V19.53"/><circle r="6"/></g>
+            <g class="uv-clock-labels" aria-hidden="true"><text x="36" y="165">10:00</text><text x="313.71" y="165" text-anchor="middle">10:04</text><text x="522" y="165" text-anchor="end">10:07</text></g>
+          </svg>
+          <p class="uv-chart-caption">
+            <span id="uv-caption">In shade, less UV reaches the sensor.</span>
+            <strong id="uv-warning" hidden><span aria-hidden="true"></span>High UV signal</strong>
+          </p>
+          <span id="uv-announcement" class="sr" role="status"></span>
+        </figure>
+      </div>
+    </section>
+    <section class="daylight-context" id="daylight-health" aria-labelledby="daylight-health-title">
+      <div class="wrap">
+        <div class="posture-library">
+          <header>
+            <h2 id="daylight-health-title">Daylight and your health<span class="title-dot">.</span></h2>
+            <p>UV exposure matters for skin and vitamin D. Shorter daylight hours also play a role in seasonal mood changes. Cadence records UV at the sensor for everyday awareness.</p>
+          </header>
+          <div class="posture-topics">
+            <article>
+              <figure class="posture-topic-art daylight-art">
+                <img src="media/daylight-health-illustrations-pale.jpg" width="1448" height="1086" loading="lazy" alt="Sun rays reach an exposed shoulder, with a magnified view of the skin beneath.">
+                <svg class="daylight-overlay" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                  <circle class="daylight-highlight" cx="318" cy="208" r="66"/>
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M64 94L95 162M78 87L116 151M90 77L138 123M211 202l39-11M256 182A67 67 0 0 1 367 158"/>
+                </svg>
+              </figure>
+              <h4>Skin cancer risk</h4>
+              <p>Too much UV can damage skin cells and raise skin cancer risk. Shade and protective clothing help reduce exposure.</p>
+              <a href="https://www.cdc.gov/skin-cancer/prevention/">Skin cancer prevention · CDC</a>
+            </article>
+            <article>
+              <figure class="posture-topic-art daylight-art daylight-art-closeup">
+                <img class="daylight-closeup" src="media/daylight-sun-spots-profile.jpg" width="1448" height="1086" loading="lazy" alt="Side profile close-up showing a cluster of flat brown sun spots around the temple and upper cheek.">
+                <svg class="daylight-overlay" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M111 75Q87 72 78 93L72 110M73 142L70 153Q69 163 80 170L91 177M116 195Q124 207 138 207H174Q188 205 194 194L201 175"/>
+                </svg>
+              </figure>
+              <h4>Sun spots</h4>
+              <p>Over time, sun exposure can leave flat dark spots on areas that often get sunlight, such as the face and hands.</p>
+              <a href="https://www.aad.org/public/everyday-care/sun-protection/sun-damage-skin">Sun damage and skin · AAD</a>
+            </article>
+            <article>
+              <figure class="posture-topic-art daylight-art artwork-bottom">
+                <img src="media/daylight-health-illustrations-pale.jpg" width="1448" height="1086" loading="lazy" alt="A serving of salmon beside a glass of milk, illustrating dietary sources of vitamin D.">
+                <svg class="daylight-overlay" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                  <path class="daylight-highlight" d="M215 23l52-12-4 59-61 18zm60-13L329 0v51l-58 17z"/>
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M140 263Q203 286 276 253M308 246Q332 263 358 245"/>
+                </svg>
+              </figure>
+              <h4>Vitamin D deficiency</h4>
+              <p>UVB helps skin make vitamin D. Low sun exposure can contribute to low levels, and fortified foods and fatty fish also provide vitamin D.</p>
+              <a href="https://ods.od.nih.gov/factsheets/VitaminD-Consumer/">Vitamin D fact sheet · NIH</a>
+            </article>
+            <article>
+              <figure class="posture-topic-art daylight-art artwork-right artwork-bottom">
+                <img src="media/daylight-health-portraits.jpg" width="1448" height="1086" loading="lazy" alt="A man with downcast eyes and lowered shoulders sits beside a winter window.">
+                <svg class="daylight-overlay" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                  <path class="daylight-highlight" d="M241 77l76-11v81l-76 11z"/>
+                  <path class="posture-trace posture-trace-light" pathLength="1" d="M247 161Q274 157 293 154T316 150M280 149a25 25 0 0 1 41-18"/>
+                </svg>
+              </figure>
+              <h4>Seasonal depression</h4>
+              <p>Shorter winter days are linked to winter-pattern seasonal affective disorder (SAD). Clinical light therapy uses bright light with UV filtered out.</p>
+              <a href="https://www.nimh.nih.gov/health/publications/seasonal-affective-disorder">Seasonal affective disorder · NIMH</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="analysis-story analysis-daylight" id="uv-ai" aria-labelledby="uv-analysis-title">
+      <div class="wrap analysis-layout">
+        <div class="analysis-copy">
+          <p class="section-kicker">Lifrio AI · UV</p>
+          <h2 id="uv-analysis-title">See when your UV signal peaks<span class="title-dot">.</span></h2>
+          <p>Lifrio AI is designed to compare recorded days and flag recurring peaks in the sensor’s UV signal.</p>
+        </div>
+        <figure class="insight-panel" aria-labelledby="uv-insight-title">
+          <header><span>UV signal at the sensor</span><span>Example readings</span></header>
+          <h3 id="uv-insight-title">The strongest signal came at <strong>noon on 2 of 3 days.</strong></h3>
+          <div class="uv-insight-heatmap" role="img" aria-label="Example UV signals by hour from 9 AM to 5 PM across Monday, Tuesday and Wednesday. The strongest hour was noon to 1 PM on Monday and Wednesday and 1 to 2 PM on Tuesday.">
+            <div class="uv-heatmap-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span></div>
+            <div class="uv-heatmap-cells" aria-hidden="true">
+              <div><i></i><i></i><i data-level="2"></i><i data-level="5"></i><i data-level="3"></i><i data-level="2"></i><i></i><i></i></div>
+              <div><i></i><i></i><i></i><i data-level="2"></i><i data-level="4"></i><i data-level="2"></i><i></i><i></i></div>
+              <div><i></i><i data-level="2"></i><i data-level="3"></i><i data-level="5"></i><i data-level="3"></i><i data-level="2"></i><i></i><i></i></div>
+            </div>
+            <div class="uv-heatmap-hours" aria-hidden="true"><span>9 am</span><span>Noon</span><span>5 pm</span></div>
+            <div class="uv-heatmap-legend" aria-hidden="true"><span>Weaker</span><i></i><span>Stronger</span></div>
+          </div>
+          <p class="insight-next">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13a9 9 0 0 1 18 0H3Zm9 0v5a2 2 0 0 0 4 0m-4-16v2"/></svg>
+            <span><strong>Try a shadier route at noon</strong> Compare the sensor readings on your next walk.</span>
+          </p>
+        </figure>
+      </div>
+    </section>
+    <section class="analysis-story" id="lifrio-ai" aria-labelledby="analysis-title">
+      <div class="wrap analysis-layout">
+        <div class="analysis-copy">
+          <p class="section-kicker">Lifrio AI</p>
+          <h2 id="analysis-title">See the pattern behind your nudges<span class="title-dot">.</span></h2>
+          <p>Lifrio AI is designed to spot when reminders cluster in your saved sessions and suggest one change to try next time.</p>
+        </div>
+        <figure class="insight-panel" aria-labelledby="insight-title">
+          <header><span>Cumulative reminders</span><span>Example session</span></header>
+          <h3 id="insight-title"><strong>5 of 8</strong> reminders came after minute 20.</h3>
+          <div class="insight-chart" role="img" aria-label="Cumulative posture reminders in a 30-minute example session. Three reminders are recorded in the first 20 minutes, then five more in the final 10 minutes. The AI suggests a movement break at minute 20 next time.">
+            <div class="insight-axis" aria-hidden="true"><span>8</span><span>4</span><span>0</span></div>
+            <div class="insight-plot" aria-hidden="true">
+              <svg viewBox="0 0 300 112" preserveAspectRatio="none">
+                <path class="insight-grid" d="M0 8h300M0 60h300M0 112h300"/>
+              </svg>
+              <svg class="insight-ink" viewBox="0 0 300 112" preserveAspectRatio="none">
+                <path class="insight-late-zone" d="M200 0h100v112H200z"/>
+                <path class="insight-early" d="M0 112H60V99H120V86H180V73H200"/>
+                <path class="insight-late" d="M200 73H210V60H228V47H246V34H260V21H285V8H300"/>
+                <path class="insight-break-line" d="M200 0v112"/>
+              </svg>
+            </div>
+            <div class="insight-time" aria-hidden="true">
+              <span>0 min</span><span>10</span><span>20</span><span>30 min</span>
+            </div>
+          </div>
+          <p class="insight-next">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/></svg>
+            <span><strong>Try a movement break at 20 min</strong> Compare when your next round of reminders arrives.</span>
+          </p>
+        </figure>
+      </div>
+    </section>
+    <section class="app-story" id="companion" aria-labelledby="world-title"><div class="wrap">
+      <header class="app-heading"><h2 id="world-title">Practice with <em>your companion<span class="title-dot">.</span></em></h2><p>Save a minute of posture practice to wake your companion and start exploring.</p></header>
+      <div class="app-scenes" role="group" aria-label="Lifrio app recordings">
+        <figure>
+          <figcaption><h3>Save a session</h3><p>See your session summary and the reward you earned.</p></figcaption>
+          <div class="screen-frame" data-film="studio-app-practice" data-film-label="Save a session">
+            <a class="screen-link" href="media/studio-app-practice.webp" aria-label="Enlarge recording: Save a session">
+              <span class="screen-display" data-film-slot><img width="390" height="844" src="media/studio-app-practice.webp" alt="Saving a practice session and opening its activity log" loading="lazy"></span>
+            </a>
+          </div>
+        </figure>
+        <figure>
+          <figcaption><h3>Check your UV history</h3><p>See the week at a glance, then open a day for detail.</p></figcaption>
+          <div class="screen-frame" data-film="studio-app-uv" data-film-label="Check your UV history">
+            <a class="screen-link" href="media/studio-app-uv.webp" aria-label="Enlarge recording: Check your UV history">
+              <span class="screen-display" data-film-slot><img width="390" height="844" src="media/studio-app-uv.webp" alt="Browsing the weekly UV history and opening a day’s readings" loading="lazy"></span>
+            </a>
+          </div>
+        </figure>
+        <figure>
+          <figcaption><h3>Furnish the cottage</h3><p>Choose something new for your companion’s home.</p></figcaption>
+          <div class="screen-frame" data-film="studio-app-cottage" data-film-label="Furnish the cottage">
+            <a class="screen-link" href="media/studio-app-cottage.webp" aria-label="Enlarge recording: Furnish the cottage">
+              <span class="screen-display" data-film-slot><img width="390" height="844" src="media/studio-app-cottage.webp" alt="Browsing furniture in the Lifrio companion’s cottage" loading="lazy"></span>
+            </a>
+          </div>
+        </figure>
+        <figure>
+          <figcaption><h3>Explore the trail</h3><p>Walk with your companion and open the route map.</p></figcaption>
+          <div class="screen-frame" data-film="studio-app-journey" data-film-label="Explore the trail">
+            <a class="screen-link" href="media/studio-app-journey.webp" aria-label="Enlarge recording: Explore the trail">
+              <span class="screen-display" data-film-slot><img width="390" height="844" src="media/studio-app-journey.webp" alt="The companion walking in Grindelwald and the Lifrio route map" loading="lazy"></span>
+            </a>
+          </div>
+        </figure>
+      </div><details class="travel-journal"><summary>Browse the travel postcards<span class="expander" aria-hidden="true"></span></summary>    <div class="world journal-content">
+      <div class="world-intro">
+        
+        <h3>Field postcards</h3>
+        <p>Each postcard comes from a stop along the route. Pick a place to read a note from your companion.</p>
+        <div class="destinations" role="group" aria-label="Choose a postcard destination">
+          <button type="button" aria-pressed="true" data-place="japan">Japan</button>
+          <button type="button" aria-pressed="false" data-place="botswana">Botswana</button>
+          <button type="button" aria-pressed="false" data-place="switzerland">Switzerland</button>
+          <button type="button" aria-pressed="false" data-place="peru">Peru</button>
+        </div>
+      </div>
+      <div class="postcard-area">
+        <div class="paper-arrival"><div class="postcard" id="field-postcard">
+          <div class="card-topline"><span>Lifrio Field Post</span><span id="card-number">No. 01 / 04</span></div>
+          <div class="card-scene">
+            <div class="card-face card-front" id="card-front"><img id="card-landscape" alt="A cedar forest and mossy stream on Yakushima" src="media/journey-japan.webp" width="1350" height="450" loading="lazy"></div>
+            <div class="card-face card-back" id="card-back" hidden>
+              <div class="field-stamp" aria-hidden="true"><img src="media/companion.webp" alt="" width="580" height="599" loading="lazy"></div>
+              <div class="letter"><span>Dear friend,</span><p id="postcard-message">I found a cedar older than the path. I sat there long enough to hear the stream again.</p><span>Your little traveler</span></div>
+            </div>
+          </div>
+          <div class="print-caption"><div><strong id="card-place">Shiratani Ravine</strong><span id="card-region">Yakushima, Japan</span></div><span id="card-coords">30.380° N<br>130.574° E</span></div>
+        </div></div>
+        <div class="card-controls"><button class="text-action" aria-controls="field-postcard" aria-pressed="false" type="button" id="turn-card"><svg class="icon" aria-hidden="true"><use href="#flip"/></svg><span>Read the postcard</span></button><a class="text-action" id="save-postcard" href="media/postcard-japan.jpg" download="Lifrio-Yakushima.jpg"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Save postcard</a></div>
+        <div class="sr" role="status" id="postcard-status"></div>
+      </div>
+    </div>
+
+</details>
+    </div></section>
+    <dialog id="screen-viewer" aria-label="App recording"><button type="button" autofocus>Close</button></dialog>
+    <section class="hardware" id="clip" aria-labelledby="clip-title">
+      <div class="wrap hardware-layout">
+        <figure class="product-plate" id="hardware-plate">
+          <div class="product-window"><img id="product-view" src="media/sensor-black.webp?v=flush-button" alt="Black Cadence sensor body. Its smooth matte face has a status light, UV window and round button." width="960" height="720" loading="lazy">
+          <img class="story-exploded" src="media/cadence-exploded.webp" width="960" height="720" alt="" hidden loading="lazy">
+          <div class="sensor-hotspots" role="group" aria-label="Explore the sensor">
+            <button type="button" style="--x:53.7%;--y:25.6%" aria-label="Status light" aria-describedby="sensor-led" aria-pressed="false"><span class="sensor-marker" aria-hidden="true"></span></button>
+            <span class="sensor-tip" id="sensor-led" style="--tip-y:25.6%"><strong>Status light</strong>Shows the device status.</span>
+            <button type="button" style="--x:52.3%;--y:32.6%" aria-label="UV window" aria-describedby="sensor-uv" aria-pressed="false"><span class="sensor-marker" aria-hidden="true"></span></button>
+            <span class="sensor-tip" id="sensor-uv" style="--tip-y:32.6%"><strong>UV window</strong>Senses UV at the clip.</span>
+            <button type="button" style="--x:46.7%;--y:61.2%;--target-height:44px" aria-label="Flush button" aria-describedby="sensor-button" aria-pressed="false"><span class="sensor-marker" aria-hidden="true"></span></button>
+            <span class="sensor-tip" id="sensor-button" style="--tip-y:61.2%"><strong>Flush button</strong>Sits level with the outer shell.</span>
+          </div>
+          <dl class="sensor-body-dimensions" id="dimensions">
+            <dt>Sensor body</dt><dd>78 × 40 × 17.92 mm</dd>
+          </dl>
+          </div>
+          <figcaption><button class="exploded-toggle" type="button" aria-pressed="false" aria-controls="product-view" hidden>Exploded view</button><div class="plate-views" role="group" aria-label="Sensor finish">
+            <button type="button" data-sensor-finish="black" aria-pressed="true">Black</button><button type="button" data-sensor-finish="silver" aria-pressed="false">Silver</button>
+          </div></figcaption>
+        </figure>
+        <div class="clip-copy"><h2 id="clip-title">The sensor<span class="title-dot">.</span></h2>
+          <div class="clip-details">
+            <details open name="clip-detail"><summary>Light at the sensor<span class="expander" aria-hidden="true"></span></summary><p>The UV window samples UV where you wear the device. The app shows how it changes as you move between shade and daylight.</p>
+              <a class="text-action" href="#uv">Explore the UV signal →</a>
+            </details>
+            <details name="clip-detail"><summary>Wear it your way<span class="expander" aria-hidden="true"></span></summary><p>The magnetic base holds the sensor against your clothing. Four pins meet the contacts on its back. The USB-C port is on the base.</p>
+              <figure class="wear-gallery">
+                <div class="wear-switch" role="group" aria-label="Hardware view" hidden>
+                  <button type="button" data-view="base" aria-pressed="true">Clip base</button>
+                  <button type="button" data-view="back" aria-pressed="false">Sensor back</button>
+                  <button type="button" data-view="assembly" aria-pressed="false">Dimensions</button>
+                </div>
+                <div class="drawing-window" data-film="detail-clip" data-film-label="Hardware inspection"><img class="wear-drawing" src="media/clip-base.webp" width="1400" height="1050" alt="The separate clip base with four spring pins and a side USB-C port." loading="lazy"></div>
+                <figcaption class="sr" aria-live="polite"></figcaption>
+              </figure>
+              <dl class="clip-dimensions wear-dimensions"><div><dt>Magnetic clip</dt><dd>60.41 × 22 × 24.10 mm</dd></div><div><dt>Depth with clip attached</dt><dd>39.6 mm max.</dd></div></dl></details>
+            <details name="clip-detail"><summary>Feel a gentle nudge<span class="expander" aria-hidden="true"></span></summary><p>Set a comfortable starting position. If the clip stays tilted beyond your chosen range, the sensor can vibrate. You choose the delay.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cadence-drawing" id="engineering" aria-labelledby="engineering-title">
+      <div class="wrap engineering-layout">
+        <div class="engineering-copy">
+          <p class="section-kicker">Cadence engineering</p>
+          <h2 id="engineering-title">Under the surface<span class="title-dot">.</span></h2>
+          <p>The sensor sits above a detachable magnetic clip. The clip carries the USB-C port and spring hinge. Its four spring pins meet the contacts on the back of the sensor.</p>
+        </div>
+        <figure class="engineering-plate">
+          <img src="media/cadence-assembly-cad.webp" width="1338" height="968" alt="Original Cadence CAD assembly view showing the transparent sensor shell, internal circuit board, USB-C port and spring clip." loading="lazy">
+        </figure>
+      </div>
+    </section>
+    <section class="finishes" id="finishes" aria-labelledby="finish-heading">
+      <div class="wrap finishes-inner">
+        <div class="case-intro">
+          <div class="section-kicker">Cadence accessories</div>
+          <h2 id="finish-heading">The case collection<span class="title-dot">.</span></h2>
+          <p>Six removable case concepts. The original button, UV window and status light stay exposed.</p>
+        </div>
+        <div class="case-stage" id="case-preview" data-film="case-reference-frosted" data-film-story="case-reference-collection" data-film-version="case-backdrops" data-film-label="Case detail">
+          <img id="case-image" width="960" height="720" src="media/case-reference-frosted.webp?v=case-backdrops" alt="Frosted case in translucent smoke gray." loading="lazy" decoding="async">
+          <noscript>
+            <img class="case-fallback" id="case-classic" src="media/case-reference-classic.webp?v=case-backdrops" alt="Classic case in solid ivory." loading="lazy">
+            <img class="case-fallback" id="case-mascot" src="media/case-reference-mascot.webp?v=case-backdrops" alt="Sage Lifrio Mascot case with the elf relief from the reference." loading="lazy">
+            <img class="case-fallback" id="case-leather" src="media/case-reference-leather.webp?v=case-backdrops" alt="Chestnut case with fine leather grain and perimeter stitching." loading="lazy">
+            <img class="case-fallback" id="case-active" src="media/case-reference-active.webp?v=case-backdrops" alt="Cream Active case with a sage stripe and woven texture." loading="lazy">
+            <img class="case-fallback" id="case-bunny" src="media/case-reference-bunny.webp?v=case-backdrops" alt="Blush pink Bunny case with two upright ears." loading="lazy">
+          </noscript>
+          <p class="case-feedback sr" role="status" id="case-status"></p>
+        </div>
+        <div class="case-choices" role="group" aria-label="Preview a case">
+          <a href="#case-preview" data-case="frosted" aria-controls="case-preview">
+            <img src="media/case-reference-thumb-frosted.webp?v=case-backdrops" alt="" width="64" height="64" loading="lazy">
+            <span>Frosted <small>Translucent matte finish</small></span>
+          </a>
+          <a href="#case-classic" data-case="classic" aria-controls="case-preview">
+            <img src="media/case-reference-thumb-classic.webp?v=case-backdrops" alt="" width="64" height="64" loading="lazy">
+            <span>Classic <small>Solid color</small></span>
+          </a>
+          <a href="#case-mascot" data-case="mascot" aria-controls="case-preview">
+            <img src="media/case-reference-thumb-mascot.webp?v=case-backdrops" alt="" width="64" height="64" loading="lazy">
+            <span>Lifrio Mascot <small>Character relief</small></span>
+          </a>
+          <a href="#case-leather" data-case="leather" aria-controls="case-preview">
+            <img src="media/case-reference-thumb-leather.webp?v=case-backdrops" alt="" width="64" height="64" loading="lazy">
+            <span>Leather <small>Stitched finish</small></span>
+          </a>
+          <a href="#case-active" data-case="active" aria-controls="case-preview">
+            <img src="media/case-reference-thumb-active.webp?v=case-backdrops" alt="" width="64" height="64" loading="lazy">
+            <span>Active <small>Woven finish</small></span>
+          </a>
+          <a href="#case-bunny" data-case="bunny" aria-controls="case-preview">
+            <img src="media/case-reference-thumb-bunny.webp?v=case-backdrops" alt="" width="64" height="64" loading="lazy">
+            <span>Bunny <small>Ear-shaped shell</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="wrap family-strip">
+        <details class="case-reference">
+          <summary>Compare all six cases<span class="expander" aria-hidden="true"></span></summary>
+          <img class="case-lineup" src="media/case-reference-lineup.webp?v=case-backdrops" width="1422" height="528" loading="lazy" alt="The six Cadence concepts from left to right: Frosted, Classic, Lifrio Mascot, Leather, Active and Bunny.">
+        </details>
+        <details class="case-reference">
+          <summary>Colors and details<span class="expander" aria-hidden="true"></span></summary>
+          <div class="case-reference-details">
+            <figure><figcaption>Lifrio Mascot relief</figcaption><img src="media/case-reference-detail-mascot.webp" width="325" height="240" loading="lazy" alt="Close-up of the elf relief on the sage case."></figure>
+            <figure><figcaption>Open button cutout</figcaption><img src="media/case-reference-detail-button.webp" width="310" height="240" loading="lazy" alt="The original round sensor button exposed through the case."></figure>
+            <figure><figcaption>Clear UV and status openings</figcaption><img src="media/case-reference-detail-optics.webp" width="302" height="240" loading="lazy" alt="Separate openings in the frosted case for the UV window and status light."></figure>
+          </div>
+          <dl class="case-reference-colors" aria-label="Concept colorways">
+            <div><dt>Frosted</dt><dd><span style="--swatch:#ddd1cb" title="Mist gray"><span class="sr">Mist gray</span></span><span style="--swatch:#eae2dd" title="Pearl"><span class="sr">Pearl</span></span><span style="--swatch:#c4d1da" title="Ice blue"><span class="sr">Ice blue</span></span><span style="--swatch:#f3cbc2" title="Blush"><span class="sr">Blush</span></span></dd></div>
+            <div><dt>Classic</dt><dd><span style="--swatch:#6f6860" title="Graphite"><span class="sr">Graphite</span></span><span style="--swatch:#ead5c3" title="Ivory"><span class="sr">Ivory</span></span><span style="--swatch:#abab8b" title="Sage"><span class="sr">Sage</span></span><span style="--swatch:#8ea1be" title="Slate blue"><span class="sr">Slate blue</span></span></dd></div>
+            <div><dt>Lifrio Mascot</dt><dd><span style="--swatch:#2e2d2a" title="Black"><span class="sr">Black</span></span><span style="--swatch:#995930" title="Chestnut"><span class="sr">Chestnut</span></span><span style="--swatch:#debea2" title="Sand"><span class="sr">Sand</span></span><span style="--swatch:#7a3938" title="Oxblood"><span class="sr">Oxblood</span></span></dd></div>
+            <div><dt>Leather</dt><dd><span style="--swatch:#6e6d51" title="Sage stripe"><span class="sr">Sage stripe</span></span><span style="--swatch:#262c3a" title="Navy"><span class="sr">Navy</span></span><span style="--swatch:#9c9389" title="Warm gray"><span class="sr">Warm gray</span></span></dd></div>
+            <div><dt>Active</dt><dd><span style="--swatch:#adae8d" title="Sage"><span class="sr">Sage</span></span><span style="--swatch:#f0dece" title="Cream"><span class="sr">Cream</span></span><span style="--swatch:#f0c9c0" title="Blush"><span class="sr">Blush</span></span></dd></div>
+            <div><dt>Bunny</dt><dd><span style="--swatch:#f4cec5" title="Pink"><span class="sr">Pink</span></span><span style="--swatch:#f0ddcd" title="Cream"><span class="sr">Cream</span></span><span style="--swatch:#d1aed7" title="Lilac"><span class="sr">Lilac</span></span></dd></div>
+          </dl>
+        </details>
+
+        <details>
+          <summary>Compare the Cadence family<span class="expander" aria-hidden="true"></span></summary>
+          <div class="family-models">
+            <article><span>Planned entry model</span><h3>Cadence Lite</h3><p>Posture reminders. No UV sensor.</p></article>
+            <article class="family-current"><span>Current flagship</span><h3>Cadence</h3><p>Posture reminders and UV sensing. The model shown here.</p></article>
+            <article><span>Planned premium model</span><h3>Cadence Pro</h3><p>Additional capabilities planned. Details to come.</p></article>
+          </div>
+        </details>
+      </div>
+    </section>
+    <aside class="company"><div class="wrap">
+      <svg class="closing-signal" aria-hidden="true" viewBox="0 0 1000 42" preserveAspectRatio="none" fill="none">
+        <path pathLength="1" d="M0 21H150c8 0 11-1 15-4s7 9 12 9 7-19 13-19 8 28 14 28 8-25 14-25 8 18 13 18 8-10 13-10 8 3 18 3H1000"/>
+      </svg>
+      <div class="company-inner"><div><h2>Behind Lifrio<span class="title-dot">.</span></h2><p>See the working prototype, the design of the sensor and the questions we’re testing next.</p></div><a class="btn btn-light" href="investors.html">Read the product brief</a></div>
+    </div></aside>
+  </main>
+  <footer class="foot"><div class="wrap foot-inner"><a class="wordmark nav__logo" href="#top" aria-label="Lifrio home"><img src="lifrio-logo.svg?v=orange-dot" width="120" height="35" alt=""></a><span>© Lifrio 2026</span><div class="foot-top"><a href="#top">Back to top</a></div></div></footer>
+</body>
+</html>

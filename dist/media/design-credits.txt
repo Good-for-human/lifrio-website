@@ -1,0 +1,11 @@
+Typography
+Instrument Serif and DM Sans are distributed under the SIL Open Font License.
+The license files are included alongside the fonts.
+
+Motion
+GSAP is distributed under the GreenSock license. See gsap-license.txt.
+
+Design review
+Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+https://heydamir.design/unslop
+https://creativecommons.org/licenses/by/4.0/

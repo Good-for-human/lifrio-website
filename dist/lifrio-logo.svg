@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 42">
+  <title>Lifrio</title>
+  <rect width="42" height="42" rx="9.84" fill="#183e32"/>
+  <g transform="scale(.65625)">
+    <path d="M22 18v20a7 7 0 0 0 7 7h5" fill="none" stroke="#faf7e9" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="45" cy="45" r="4.5" fill="#ff7837"/>
+  </g>
+  <g fill="none" stroke="#183e32" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 9v17c0 4 1.5 6 5 6M70 19v13M82 32V16c0-5 2.5-7 7-7m-11 10h12M98 32V19m0 6c1.5-4.5 4-6.5 8-6.5M114 19v13"/>
+    <ellipse cx="133" cy="25.5" rx="8" ry="7"/>
+  </g>
+  <g fill="#183e32">
+    <circle cx="70" cy="12" r="2.2"/>
+    <circle cx="114" cy="12" r="2.2"/>
+  </g>
+</svg>

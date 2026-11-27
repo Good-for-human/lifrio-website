@@ -1,0 +1,70 @@
+/* Product photography, case studies and collar footage share a single plate. */
+.wear-story,.hardware-layout,.finishes-inner {
+  width:min(87.5%,1376px);max-width:none;margin-inline:auto;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  column-gap:clamp(2rem,6vw,6rem);
+}
+#film-wear,.product-window,.case-stage {aspect-ratio:4/3;width:100%;position:relative;overflow:hidden;border-radius:6px}
+#film-wear>img,.product-window>img,.case-stage>#case-image,.case-stage>.image-wipe {
+  width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transform:none;display:block
+}
+.product-window{clip-path:none}
+[data-film-slot]{position:relative}
+.hero .hero-art{position:absolute}
+.film-layer{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .18s linear}
+.film-layer.has-frame{opacity:1}
+
+
+
+
+
+.screen-frame{position:relative;border-radius:6px;overflow:hidden;background:#d0d9c7}
+.screen-frame .screen-link{border-radius:inherit;padding:clamp(.85rem,1.75vw,2rem) .75rem 3.25rem}
+.screen-display{width:min(100%,clamp(160px,14.5vw,235px));display:block;aspect-ratio:784/1550;overflow:hidden;border-radius:9px;box-shadow:0 2px 9px #183e321c}
+.screen-link .screen-display img{display:block;width:100%;height:100%;max-height:none;border-radius:0;box-shadow:none;object-fit:contain}
+
+
+.screen-link .screen-expand{width:44px;height:44px;right:6px;bottom:3px;font-size:1.1rem;background:transparent}
+.screen-link:focus-visible{outline-offset:-3px}
+#screen-viewer video{display:block;width:auto;height:min(76dvh,780px);max-width:85vw;object-fit:contain;background:#15251e;border-radius:6px}
+@media(max-width:850px){
+  .wear-story,.hardware-layout,.finishes-inner{width:89%;max-width:42rem;grid-template-columns:minmax(0,1fr);gap:1.35rem}
+  .wear-story>figure{grid-row:2}.clip-copy{grid-row:1}
+  .case-stage{align-self:start}
+}
+@media(max-width:720px){
+  .screen-frame .screen-link{padding:.65rem .55rem 2.8rem}
+  .screen-display{width:100%;max-width:230px}
+
+.screen-link .screen-expand{right:0;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.film-layer{transition:none}}
+.drawing-window{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.wear-gallery .drawing-window .wear-drawing,.drawing-window>img{display:block;width:100%;height:100%;object-fit:contain;margin:0}
+.screen-display picture{display:block;width:100%;height:100%}
+.wear-positions{display:flex;flex-wrap:wrap;gap:.35em 0;list-style:none;padding:0;margin:1.35rem 0 .6rem;color:var(--pine);font-weight:550}.wear-positions li+li::before{content:"·";padding:0 .65em;color:var(--soft)}
+/* Let the app recordings and their captions share one editorial column. */
+.app-scenes{max-width:68rem;margin-inline:auto}
+.app-scenes figure{width:min(100%,16rem);justify-self:center}
+.screen-frame,.screen-frame .screen-link{background:transparent;padding:0;border:0;border-radius:0;overflow:visible}
+.screen-frame .screen-display{width:100%;max-width:none;border-radius:8px;box-shadow:none}
+.screen-frame .screen-link:focus-visible{outline-offset:4px}
+.screen-frame .screen-expand{display:none}
+.hardware-layout{align-items:start}
+.wear-switch{margin-bottom:.65rem}
+@media(min-width:851px){.hardware-layout .product-plate{position:sticky;top:5.5rem}}
+@media(max-width:720px){.app-scenes figure{width:100%}}
+.wear-positions{gap:.25rem .9rem}
+.wear-positions button{font:inherit;color:var(--soft);padding:.4rem 0;min-height:44px;background:none;border:0;border-bottom:2px solid transparent}
+.wear-positions button[aria-pressed=true]{border-color:var(--pine);color:var(--pine)}
+@media(prefers-reduced-motion:reduce){#film-wear .film-layer{display:none}}
+.cue svg{overflow:visible}
+.exploded-toggle{min-height:44px;padding:.35rem 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--pine);font:inherit}
+.exploded-toggle[aria-pressed=true]{border-color:var(--pine);font-weight:650}
+@media (max-width: 720px) {
+  .posture-study, .wear-story, .hardware-layout, .finishes-inner,
+  main > section > .wrap { width: 87.5%; }
+}
+@media (max-width: 720px) {
+  .company > .wrap, .foot > .wrap { width: 87.5%; }
+}
