@@ -193,10 +193,6 @@ details[open] .expander::after{transform:rotate(0)}
 @media (max-width: 680px) {
   .hero h1 { font-size: clamp(2.55rem, 9.2vw, 4.5rem); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-content { animation: hero-arrival .55s ease-out both; }
-  @keyframes hero-arrival { from { opacity: 0; translate: 0 .45rem; } }
-}
 @media (max-width: 680px) {
   .hero-content { inset-inline: 6.25%; }
 }

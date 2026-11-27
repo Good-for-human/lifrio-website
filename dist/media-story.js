@@ -30,24 +30,8 @@
     });
   }
   let preferred, scheduled, enlargedState, pending, settleTimer;
-  let heldFilms = new Set();
-  document.addEventListener("story-film-scrub", event => {
-    heldFilms = new Set(event.detail.hosts.map(host => films.get(host)).filter(Boolean));
-    for (const state of heldFilms) state.scrubProgress = event.detail.progress;
-    schedule();
-  });
-  function seekHeldFilm(state) {
-    if (state.scrubProgress === undefined || state.playing) return;
-    if (state.blocked || state.unavailable || state.paused) return;
-    const video = state.video;
-    if (!video || !Number.isFinite(video.duration) || video.seeking) return;
-    const target = state.scrubProgress * Math.max(0, video.duration - .10);
-    if (Math.abs(video.currentTime - target) > .07) {
-      video.currentTime = target;
-    }
-  }
-  const source = (host, story = false) => "media/" + (story && host.dataset.filmStory ||
-    ((host.dataset.filmPortrait && portrait.matches) ? host.dataset.filmPortrait : host.dataset.film)) + ".mp4" +
+  const source = host => "media/" +
+    ((host.dataset.filmPortrait && portrait.matches) ? host.dataset.filmPortrait : host.dataset.film) + ".mp4" +
     (host.dataset.filmVersion ? "?v=" + encodeURIComponent(host.dataset.filmVersion) : "");
 
   function stop(state) {
@@ -65,19 +49,14 @@
       old.remove();
       old.removeAttribute("src");
       old.load();
-      state.scrubLoad?.abort();
-      if (state.scrubUrl) URL.revokeObjectURL(state.scrubUrl);
-      state.scrubLoad = state.scrubUrl = null;
     }
     state.done = false;
-    state.scrubProgress = undefined;
-    state.storySource = false;
     state.resumeTime = 0;
     state.blocked = false;
     state.unavailable = !state.host.dataset.film;
 
   }
-  function start(state, scrubbing = false) {
+  function start(state) {
     if (state.playing || state.done || state.blocked || state.unavailable) return;
     if (!state.video) {
       const v = document.createElement("video");
@@ -86,9 +65,8 @@
       v.loop = appPreviews.includes(state.host);
       v.setAttribute("aria-hidden","true");
       v.disablePictureInPicture = true;
-      v.preload = scrubbing ? "auto" : "none";
+      v.preload = "none";
       state.video = v;
-      state.storySource = scrubbing && Boolean(state.host.dataset.filmStory);
       if (state.host === wear) v.addEventListener("timeupdate", () => {
         if (conserve() || v !== state.video || v.paused) return;
         const index = v.currentTime >= 6 && v.currentTime < 13 ? 1 : 0;
@@ -100,23 +78,13 @@
           state.resumeTime = 0;
         }
       },{once:true});
-      v.addEventListener("loadeddata", () => {
-        if (v !== state.video || state.scrubProgress === undefined) return;
-        v.classList.add("has-frame");
-        seekHeldFilm(state);
-      });
-      v.addEventListener("seeked", () => {
-        if (v !== state.video || state.scrubProgress === undefined) return;
-        v.classList.add("has-frame");
-        seekHeldFilm(state);
-      });
       v.addEventListener("playing",() => {
         if (v === state.video && !v.paused) v.classList.add("has-frame");
       });
       v.addEventListener("ended",() => {
         if (v !== state.video) return;
         state.playing = false;
-        if (!heldFilms.has(state) && !conserve() && !document.hidden && !viewer?.open) {
+        if (!conserve() && !document.hidden && !viewer?.open) {
           const selector = state.host.matches(".case-stage") ? "[data-case]" : null;
           if (selector) {
             const options = [...document.querySelectorAll(selector)];
@@ -138,33 +106,7 @@
         schedule();
       });
       state.slot.append(v);
-      if (scrubbing) {
-        // Use a local, seekable source even when the preview host serves no byte ranges.
-        const load = new AbortController();
-        state.scrubLoad = load;
-        fetch(source(state.host, scrubbing), {signal: load.signal})
-          .then(response => {
-            if (!response.ok) throw new Error("Video unavailable");
-            return response.blob();
-          })
-          .then(blob => {
-            if (v !== state.video) return;
-            state.scrubUrl = URL.createObjectURL(blob);
-            v.src = state.scrubUrl;
-          })
-          .catch(() => {
-            if (v !== state.video) return;
-            state.unavailable = true;
-          });
-      } else {
-        v.src = source(state.host);
-      }
-    }
-    if (scrubbing) {
-      const v = state.video;
-      if (v.readyState >= 2) v.classList.add("has-frame");
-      seekHeldFilm(state);
-      return;
+      v.src = source(state.host);
     }
     state.playing = true;
 
@@ -192,19 +134,6 @@
         stop(state);
       }
     }
-    if (heldFilms.size && !conserve() && !document.hidden && !viewer?.open) {
-      clearTimeout(settleTimer);
-      pending = settleTimer = undefined;
-      for (const state of films.values()) {
-        if (appPreviews.includes(state.host)) continue;
-        if (heldFilms.has(state)) {
-          stop(state);
-          if (!state.paused) start(state, true);
-          seekHeldFilm(state);
-        } else stop(state);
-      }
-      return;
-    }
     const candidates = [];
     const center = (innerHeight + mast) / 2;
     let playingInView;
@@ -216,10 +145,6 @@
       }
       const b = state.host.getBoundingClientRect();
       const visible = Math.max(0,Math.min(b.bottom,innerHeight) - Math.max(b.top,0));
-      if (state.host.hasAttribute("data-wheel-scrub")) {
-        if (preferred === state && (visible < 24 || state.unavailable)) preferred = null;
-        continue;
-      }
       const fraction = visible / Math.max(1, Math.min(b.height,innerHeight));
       const centered = Math.abs((b.top+b.bottom)/2 - center) <= (innerHeight - mast) * .21;
       if (fraction >= .20 && state.playing && !state.paused && !state.done) playingInView = state;
@@ -239,7 +164,7 @@
         if (playingInView) chosen = playingInView;
       }
     }
-    if (chosen && !preferred && !chosen.playing) {
+    if (chosen && !preferred && !chosen.playing && !chosen.host.matches(".hero")) {
       if (pending !== chosen) {
         clearTimeout(settleTimer);
         pending = chosen;
@@ -273,7 +198,7 @@
       unavailable:!host.dataset.film,paused:false,done:false,playing:false};
     films.set(host,state);
     host.addEventListener("changefilm",e => {
-      if (host.dataset.film === e.detail && !state.storySource) return;
+      if (host.dataset.film === e.detail) return;
       host.dataset.film = e.detail;
       retire(state);
       if (e.detail && !conserve()) preferred = state;

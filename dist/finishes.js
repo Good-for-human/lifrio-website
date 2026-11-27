@@ -15,18 +15,11 @@
   };
   let request = 0;
   choices[0].setAttribute("aria-current", "true");
-  document.addEventListener("story-scrub-progress", event => {
-    if (event.detail.id !== "cases") return;
-    const index = Math.min(choices.length - 1, Math.floor(event.detail.progress * choices.length));
-    choices.forEach((choice, i) => choice.toggleAttribute("data-story-current", i === index));
-    stage.setAttribute("data-story-preview", "");
-  });
-
   async function preview(choice) {
     const currentRequest = ++request;
     status.classList.add("sr");
     status.textContent = "";
-    if (choice.hasAttribute("aria-current") && !stage.hasAttribute("data-story-preview")) {
+    if (choice.hasAttribute("aria-current")) {
       stage.removeAttribute("aria-busy");
       return;
     }
@@ -40,8 +33,6 @@
 
       image.alt = descriptions[choice.dataset.case];
       stage.dispatchEvent(new CustomEvent("changefilm", {detail:"case-reference-" + choice.dataset.case}));
-      stage.removeAttribute("data-story-preview");
-      choices.forEach(item => item.removeAttribute("data-story-current"));
       changePlate(image, next);
       const thumbnail = choice.querySelector("img");
       if (!thumbnail.naturalWidth) thumbnail.src = next.src;
@@ -62,7 +53,6 @@
     choice.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      stage.setAttribute("data-story-manual", "");
       preview(choice);
     });
   });

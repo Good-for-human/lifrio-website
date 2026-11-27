@@ -4,14 +4,11 @@
   const viewer = document.getElementById("screen-viewer");
   const masthead = document.querySelector(".mast");
   const root = document.documentElement;
-  const collection = document.querySelector("#case-preview");
   const posture = document.querySelector("[data-posture]");
   const postureTrack = posture.closest(".pose-demo");
   const stage = posture.querySelector(".lf-practice-stage");
-  const chart = document.querySelector(".daylight-chart");
-  const hardware = document.querySelector(".product-window");
-  const positions = new Map();
-  const skipped = new Set();
+  const postureDistance = 1520;
+  let position = 0, skipped = false;
   let scene, frame = 0, glideDirection = 0, lastInput = -Infinity;
 
   const enabled = () => wheelPointer.matches && !reduce.matches && !navigator.connection?.saveData;
@@ -19,53 +16,36 @@
   const scroll = top => window.scrollTo({top, behavior: "instant"});
 
   function syncMode() {
-    [postureTrack, chart, hardware, collection].forEach(element => element.toggleAttribute("data-wheel-scrub", enabled()));
+    postureTrack.toggleAttribute("data-wheel-scrub", enabled());
     if (!enabled()) leave();
   }
   function nextScene(from, to, direction) {
+    if (skipped || position === (direction > 0 ? 1 : 0)) return;
     const center = (innerHeight + masthead.offsetHeight) / 2;
-    const anchor = element => {
-      const box = element.getBoundingClientRect();
-      return Math.max(0, Math.round(from + box.top + box.height / 2 - center));
-    };
-    const candidates = [];
-    candidates.push({id: "posture", y: anchor(stage), distance: 1520, rate: .00027});
-    if (chart.hasAttribute("data-uv-manual")) positions.set("uv", Number(chart.dataset.uvProgress));
-    candidates.push({id: "uv", y: anchor(chart), distance: 820, rate: .00048});
-    if (!hardware.hasAttribute("data-story-manual")) candidates.push({id: "hardware", y: anchor(hardware), distance: 580, rate: .00068});
-    if (!collection.hasAttribute("data-story-manual")) {
-      candidates.push({id: "cases", y: anchor(collection), distance: 2380, rate: .00028, films: [collection]});
-    }
-    const edge = direction > 0 ? 1 : 0;
+    const box = stage.getBoundingClientRect();
+    const y = Math.max(0, Math.round(from + box.top + box.height / 2 - center));
     const tolerance = Math.max(16, Math.min(90, innerHeight * .10));
-    const cue = candidates.filter(cue => !skipped.has(cue.id) && (positions.get(cue.id) ?? 0) !== edge &&
-      (cue.y - from) * direction >= -tolerance && (to - cue.y) * direction >= 0)
-      .sort((a, b) => (a.y - b.y) * direction)[0];
-    if (cue) cue.y = direction > 0 ? Math.max(cue.y, from) : Math.min(cue.y, from);
-    return cue;
+    if ((y - from) * direction >= -tolerance && (to - y) * direction >= 0) {
+      return direction > 0 ? Math.max(y, from) : Math.min(y, from);
+    }
   }
-  const notifyFilms = (hosts, progress) =>
-    document.dispatchEvent(new CustomEvent("story-film-scrub", {detail: {hosts, progress}}));
 
   function paint() {
-    const {id, progress} = scene;
-    positions.set(id, progress);
+    const {progress} = scene;
+    position = progress;
     masthead.style.setProperty("--story-progress", String(progress));
-    if (scene.films) {
-      notifyFilms(scene.films, progress);
-    }
-    document.dispatchEvent(new CustomEvent("story-scrub-progress", {detail: {id, progress}}));
+    document.dispatchEvent(new CustomEvent("story-scrub-progress", {detail: {id:"posture", progress}}));
   }
   const easeOut = progress => 1 - (1 - progress) ** 2;
-  function enter(cue, direction) {
+  function enter(y, direction) {
     const start = scrollY;
     // Cancel the previous native wheel glide at its current position before easing to the cue.
     scroll(start);
-    const progress = positions.get(cue.id) ?? 0;
+    const progress = position;
     root.setAttribute("data-story-steering", "");
-    scene = {...cue, direction, progress, target: progress, lastFrame: 0, carry: 0,
+    scene = {y, direction, progress, target: progress, lastFrame: 0, carry: 0,
       approach: {start, lastApplied: start, began: performance.now(),
-        duration: Math.min(140, Math.max(36, Math.abs(cue.y - start) * .85))}};
+        duration: Math.min(140, Math.max(36, Math.abs(y - start) * .85))}};
     frame = requestAnimationFrame(tick);
   }
   function pin() {
@@ -73,14 +53,7 @@
     paint();
   }
   function leave() {
-    if (scene) {
-      if (scene.films) notifyFilms([], 0);
-      if (scene.id === "hardware") {
-        hardware.style.removeProperty("--exploded-reveal");
-        hardware.removeAttribute("data-story-exploded");
-      }
-      scene = undefined;
-    }
+    scene = undefined;
     masthead.removeAttribute("data-story-hold");
     masthead.style.removeProperty("--story-progress");
     root.removeAttribute("data-story-steering");
@@ -128,7 +101,7 @@
     scene.lastFrame = now;
     const remaining = scene.target - scene.progress;
     const distance = Math.abs(remaining);
-    const step = Math.min(elapsed * scene.rate, distance * (1 - Math.exp(-elapsed / 44)));
+    const step = Math.min(elapsed * .00027, distance * (1 - Math.exp(-elapsed / 44)));
     scene.progress = distance < .002 ? scene.target : scene.progress + Math.sign(remaining) * step;
     paint();
     if (scene.progress !== scene.target) {
@@ -161,9 +134,9 @@
           scene.direction = direction;
           scene.carry = 0;
         }
-        const target = scene.target + direction * Math.min(Math.abs(delta), 174) / scene.distance;
+        const target = scene.target + direction * Math.min(Math.abs(delta), 174) / postureDistance;
         const edge = direction > 0 ? 1 : 0;
-        scene.carry = Math.min(72, Math.max(0, (target - edge) * direction * scene.distance));
+        scene.carry = Math.min(72, Math.max(0, (target - edge) * direction * postureDistance));
         scene.target = Math.min(1, scene.progress + .075, Math.max(0, scene.progress - .075, target));
         if (!frame) frame = requestAnimationFrame(tick);
         return;
@@ -171,14 +144,14 @@
     }
     if (glideDirection) leave();
     const cue = nextScene(scrollY, scrollY + delta, direction);
-    if (!cue) return;
+    if (cue === undefined) return;
     event.preventDefault();
     enter(cue, direction);
   }, {passive: false});
 
   window.addEventListener("keydown", event => {
     if (["Escape", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
-      if (event.key === "Escape" && scene) skipped.add(scene.id);
+      if (event.key === "Escape" && scene) skipped = true;
       leave();
     }
   });

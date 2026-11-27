@@ -20,19 +20,19 @@
   <link rel="icon" type="image/svg+xml" href="mark.svg?v=orange-dot">
   <link rel="apple-touch-icon" href="media/lifrio-mark.png?v=orange-dot">
   <link rel="preload" href="media/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="brand-colors.css"><link rel="stylesheet" href="site.css?v=bright-orange">
+  <link rel="stylesheet" href="brand-colors.css"><link rel="stylesheet" href="site.css?v=chapter-flow">
   <link rel="stylesheet" href="demo.css?v=bright-orange">
   <link rel="stylesheet" href="film-story.css?v=nudge-ring">
   <link rel="stylesheet" href="finishes.css?v=trace-layout">
-  <link rel="stylesheet" href="media-story.css?v=clean-captions"><link rel="stylesheet" href="chapter-layout.css?v=pinned-title-daylight-focus">
+  <link rel="stylesheet" href="media-story.css?v=clean-captions"><link rel="stylesheet" href="chapter-layout.css?v=chapter-flow">
   <script src="media/gsap.min.js" defer></script>
-  <script src="site.js?v=touch-flow" defer></script>
+  <script src="site.js?v=chapter-flow" defer></script>
   <script src="posture.js?v=two-tilt-reminders" defer></script>
   <script src="demo.js?v=daylight-illustration-motion" defer></script>
 
-  <script src="media-story.js?v=app-recordings" defer></script>
-  <script src="wheel-story.js?v=case-backdrops" defer></script>
-  <script src="finishes.js?v=case-backdrops" defer></script>
+  <script src="media-story.js?v=chapter-flow" defer></script>
+  <script src="wheel-story.js?v=chapter-flow" defer></script>
+  <script src="finishes.js?v=chapter-flow" defer></script>
   <link rel="stylesheet" href="reservation.css?v=waitlist-region">
   <script src="reservation.js?v=waitlist-region" type="module"></script>
 </head>
@@ -50,7 +50,7 @@
     <div class="mast-inner">
       <a class="wordmark nav__logo" href="#top" aria-label="Lifrio home"><img src="lifrio-logo-light.svg?v=orange-dot" width="120" height="35" alt=""></a>
       <nav class="mast-links" id="main-links" aria-label="Main navigation">
-        <a href="#film">How it works</a><a href="#uv">UV</a><a href="#lifrio-ai">The app</a><a href="#clip">Hardware</a><a href="#finishes">Cases</a>
+        <a href="#film">How it works</a><a href="#uv">UV</a><a href="#companion">The app</a><a href="#clip">Hardware</a><a href="#finishes">Cases</a>
         <a class="mobile-investors" href="investors.html">Behind Lifrio</a>
       </nav>
       <a class="investor-link" href="investors.html">Behind Lifrio</a>
@@ -223,10 +223,11 @@
 
 
     <section class="daylight" id="uv" aria-labelledby="daylight-title">
+      <div class="uv-track">
       <div class="wrap daylight-layout">
         <div class="daylight-copy">
           <h2 id="daylight-title">From shade<br> to sunlight<span class="title-dot">.</span></h2>
-          <p>See how the UV signal changes from shade to sunlight and when a stronger reading is flagged.</p>
+          <p>See the UV signal rise as the sensor moves into sunlight.</p>
           <div class="sample-options" role="group" aria-label="Explore a UV reading">
             <button type="button" data-uv="shade" aria-pressed="true">In shade</button>
             <button type="button" data-uv="sun" aria-pressed="false">In sunlight</button>
@@ -252,6 +253,7 @@
           </p>
           <span id="uv-announcement" class="sr" role="status"></span>
         </figure>
+      </div>
       </div>
     </section>
     <section class="daylight-context" id="daylight-health" aria-labelledby="daylight-health-title">
@@ -445,7 +447,7 @@
       <div class="wrap hardware-layout">
         <figure class="product-plate" id="hardware-plate">
           <div class="product-window"><img id="product-view" src="media/sensor-black.webp?v=flush-button" alt="Black Cadence sensor body. Its smooth matte face has a status light, UV window and round button." width="960" height="720" loading="lazy">
-          <img class="story-exploded" src="media/cadence-exploded.webp" width="960" height="720" alt="" hidden loading="lazy">
+          <img class="story-exploded" id="hardware-exploded" src="media/cadence-exploded.webp" width="960" height="720" alt="Exploded view of the Cadence sensor above its separate magnetic spring clip." aria-hidden="true" loading="lazy">
           <div class="sensor-hotspots" role="group" aria-label="Explore the sensor">
             <button type="button" style="--x:53.7%;--y:25.6%" aria-label="Status light" aria-describedby="sensor-led" aria-pressed="false"><span class="sensor-marker" aria-hidden="true"></span></button>
             <span class="sensor-tip" id="sensor-led" style="--tip-y:25.6%"><strong>Status light</strong>Shows the device status.</span>
@@ -458,7 +460,7 @@
             <dt>Sensor body</dt><dd>78 × 40 × 17.92 mm</dd>
           </dl>
           </div>
-          <figcaption><button class="exploded-toggle" type="button" aria-pressed="false" aria-controls="product-view" hidden>Exploded view</button><div class="plate-views" role="group" aria-label="Sensor finish">
+          <figcaption><button class="exploded-toggle" type="button" aria-pressed="false" aria-controls="hardware-exploded" hidden>Exploded view</button><div class="plate-views" role="group" aria-label="Sensor finish">
             <button type="button" data-sensor-finish="black" aria-pressed="true">Black</button><button type="button" data-sensor-finish="silver" aria-pressed="false">Silver</button>
           </div></figcaption>
         </figure>
@@ -502,7 +504,7 @@
           <h2 id="finish-heading">The case collection<span class="title-dot">.</span></h2>
           <p>Six removable case concepts. The original button, UV window and status light stay exposed.</p>
         </div>
-        <div class="case-stage" id="case-preview" data-film="case-reference-frosted" data-film-story="case-reference-collection" data-film-version="case-backdrops" data-film-label="Case detail">
+        <div class="case-stage" id="case-preview" data-film="case-reference-frosted" data-film-version="case-backdrops" data-film-label="Case detail">
           <img id="case-image" width="960" height="720" src="media/case-reference-frosted.webp?v=case-backdrops" alt="Frosted case in translucent smoke gray." loading="lazy" decoding="async">
           <noscript>
             <img class="case-fallback" id="case-classic" src="media/case-reference-classic.webp?v=case-backdrops" alt="Classic case in solid ivory." loading="lazy">

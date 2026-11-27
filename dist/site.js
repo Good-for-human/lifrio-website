@@ -1,5 +1,10 @@
 const navigation = document.getElementById("main-links");
 const menu = document.querySelector(".menu-button");
+const masthead = navigation.closest(".mast");
+const chapters = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
+  link,
+  section: document.querySelector(link.hash === "#companion" ? "#lifrio-ai" : link.hash)
+}));
 
 function setNavigation(open) {
   navigation.toggleAttribute("data-open", open);
@@ -115,11 +120,15 @@ const product = document.getElementById("product-view");
 // End at the last plotted sample, when the high UV alert is visible.
 const uvReadings = [96, 108, 126, 118, 216, 478, 664, 700];
 const uvStates = {
-  shade: {minute:2, label:"In shade", caption:"The collar is in shade. The UV window picks up a lower signal."},
+  shade: {minute:2, label:"In shade", caption:"The sensor picks up less UV in shade."},
   sun: {minute:uvReadings.length - 1, label:"In sunlight", caption:"The signal rises as sunlight reaches the sensor."}
 };
 const uvButtons = document.querySelectorAll("[data-uv]");
 const chartElement = document.querySelector(".daylight-chart");
+const uvSection = chartElement.closest("#uv");
+const uvLayout = chartElement.closest(".daylight-layout");
+const uvTrack = uvLayout.closest(".uv-track");
+const mobileUV = matchMedia("(max-width: 720px)");
 let manualUV = false;
 let uvManualScrollY = 0;
 let uvFrame;
@@ -195,12 +204,69 @@ function restoreUVScroll() {
   manualUV = false;
   chartElement.removeAttribute("data-uv-manual");
 }
-document.addEventListener("story-scrub-progress", event => {
-  if (event.detail.id !== "uv") return;
-  restoreUVScroll();
-  const progress = event.detail.progress;
-  selectUV(progress ? "sun" : "shade", uvStates.shade.minute + (uvStates.sun.minute - uvStates.shade.minute) * progress);
-});
+const clampProgress = value => Math.max(0, Math.min(1, value));
+let chapterFrame = 0;
+let uvPinTop = 0;
+
+function paintChapters() {
+  chapterFrame = 0;
+  const mast = masthead.getBoundingClientRect();
+  const readingLine = mast.bottom + (innerHeight - mast.bottom) * .23;
+  let current;
+  for (const chapter of chapters) {
+    if (chapter.section.getBoundingClientRect().top <= readingLine) current = chapter.link;
+  }
+  if (document.querySelector(".company").getBoundingClientRect().top <= readingLine) current = undefined;
+  for (const {link} of chapters) {
+    if (link === current) {
+      if (!link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
+    } else if (link.hasAttribute("aria-current")) link.removeAttribute("aria-current");
+  }
+
+  if (reduced.matches) return;
+  const sectionBox = uvSection.getBoundingClientRect();
+  const pinnedUV = uvSection.hasAttribute("data-uv-pin");
+  let progress, active = false;
+  if (pinnedUV) {
+    const distance = uvTrack.offsetHeight - uvLayout.offsetHeight;
+    const travelled = uvPinTop - uvTrack.getBoundingClientRect().top;
+    progress = clampProgress((travelled / Math.max(1, distance) - .04) / .72);
+    active = travelled >= 0 && travelled < distance;
+    if (manualUV && (sectionBox.bottom < mast.bottom || sectionBox.top >= innerHeight)) restoreUVScroll();
+  } else {
+    const box = chartElement.getBoundingClientRect();
+    const position = (innerHeight - box.top) / (innerHeight + box.height);
+    progress = clampProgress((position - .46) / .20);
+    if (Math.abs(scrollY - uvManualScrollY) > 48) restoreUVScroll();
+  }
+
+  uvSection.toggleAttribute("data-uv-in-progress", active && progress < 1);
+  const minute = uvStates.shade.minute + progress * (uvStates.sun.minute - uvStates.shade.minute);
+  if (!manualUV && minute !== uvMinute) selectUV(progress ? "sun" : "shade", minute);
+}
+
+function scheduleChapters() {
+  if (!chapterFrame) chapterFrame = requestAnimationFrame(paintChapters);
+}
+
+function sizeUVScene() {
+  uvPinTop = masthead.offsetHeight + 12;
+  uvLayout.style.setProperty("--uv-pin-top", uvPinTop + "px");
+  uvSection.toggleAttribute("data-uv-pin", mobileUV.matches && !reduced.matches &&
+    uvLayout.offsetHeight + uvPinTop + 12 <= innerHeight);
+  if (reduced.matches) uvSection.removeAttribute("data-uv-in-progress");
+  scheduleChapters();
+}
+
+if ("ResizeObserver" in window) {
+  const geometry = new ResizeObserver(sizeUVScene);
+  geometry.observe(uvLayout);
+  geometry.observe(masthead);
+}
+window.addEventListener("scroll", scheduleChapters, {passive:true});
+window.addEventListener("resize", sizeUVScene);
+reduced.addEventListener("change", sizeUVScene);
+sizeUVScene();
 for (const button of uvButtons) {
   button.addEventListener("click", () => {
     manualUV = true;
@@ -249,13 +315,7 @@ const explodedToggle = document.querySelector(".exploded-toggle");
 const sensorHotspots = document.querySelector(".sensor-hotspots");
 const hotspots = [...sensorHotspots.querySelectorAll("button")];
 const productWindow = product.parentElement;
-document.addEventListener("story-scrub-progress", event => {
-  if (event.detail.id !== "hardware") return;
-  const progress = event.detail.progress;
-  const reveal = Math.min(1, progress * 4, (1 - progress) * 5);
-  productWindow.style.setProperty("--exploded-reveal", String(reveal));
-  productWindow.toggleAttribute("data-story-exploded", reveal > 0);
-});
+const explodedImage = document.getElementById("hardware-exploded");
 let pinned = null;
 let preview = null;
 function paintSensorHotspot() {
@@ -299,32 +359,33 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") clearSensorHotspot();
 });
 explodedToggle.hidden = false;
+function showExploded(expanded) {
+  productWindow.toggleAttribute("data-exploded", expanded);
+  explodedToggle.setAttribute("aria-pressed", String(expanded));
+  explodedImage.setAttribute("aria-hidden", String(!expanded));
+  product.setAttribute("aria-hidden", String(expanded));
+  clearSensorHotspot();
+  sensorHotspots.hidden = expanded;
+}
+
 explodedToggle.addEventListener("click", async () => {
-  productWindow.setAttribute("data-story-manual", "");
-  const expanded = explodedToggle.getAttribute("aria-pressed") === "true";
-  if (expanded) {
-    finishButtons.find(button => button.getAttribute("aria-pressed") === "true").click();
+  const selected = finishButtons.find(button => button.getAttribute("aria-pressed") === "true");
+  if (requestedFinish === "exploded" || productWindow.hasAttribute("data-exploded")) {
+    requestedFinish = selected.dataset.sensorFinish;
+    showExploded(false);
     return;
   }
   requestedFinish = "exploded";
-  const next = new Image();
-  next.src = "media/cadence-exploded.webp";
+  explodedImage.loading = "eager";
   try {
-    await next.decode();
-    if (requestedFinish !== "exploded") return;
-    product.src = next.src;
-    product.alt = "Exploded view of the Cadence sensor above its separate magnetic spring clip.";
-    explodedToggle.setAttribute("aria-pressed", "true");
-
-    clearSensorHotspot();
-    sensorHotspots.hidden = true;
+    await explodedImage.decode();
+    if (requestedFinish === "exploded") showExploded(true);
   } catch {
-    requestedFinish = finishButtons.find(button => button.getAttribute("aria-pressed") === "true").dataset.sensorFinish;
+    if (requestedFinish === "exploded") requestedFinish = selected.dataset.sensorFinish;
   }
 });
 for (const button of finishButtons) {
   button.addEventListener("click", async () => {
-    productWindow.setAttribute("data-story-manual", "");
     const finish = button.dataset.sensorFinish;
     requestedFinish = finish;
     try {
@@ -332,10 +393,7 @@ for (const button of finishButtons) {
       next.src = "media/sensor-" + finish + ".webp?v=flush-button";
       await next.decode();
       if (requestedFinish !== finish) return;
-      explodedToggle.setAttribute("aria-pressed", "false");
-  
-      clearSensorHotspot();
-      sensorHotspots.hidden = false;
+      showExploded(false);
       product.src = next.src;
       product.alt = button.textContent + " Cadence sensor body. Its smooth matte face has a status light, UV window and round button.";
       for (const option of finishButtons) option.setAttribute("aria-pressed", String(option === button));
@@ -378,13 +436,11 @@ for (const button of wearGallery.querySelectorAll("button")) {
 if (window.gsap) {
   const motion = window.gsap.matchMedia();
   motion.add("(prefers-reduced-motion: no-preference)", () => {
-    const chart = document.querySelector(".uv-trace");
     const postcard = document.querySelector(".card-scene");
     const landscape = postcard.querySelector("img");
     const desk = document.querySelector(".postcard-area");
     const paper = document.querySelector(".paper-arrival");
     const closing = document.querySelector(".company");
-    window.gsap.from(".hero-content > *", {y:13, duration:.75, stagger:.07, ease:"power2.out", clearProps:"transform"});
 
     const visible = new Set();
     let pendingFrame = 0;
@@ -397,15 +453,7 @@ if (window.gsap) {
         // The artwork is at rest by the time the reader reaches its controls.
         const arrival = limit((height - rect.top) / (height * .5 + rect.height * .26));
         const toGo = (1 - arrival) ** 2;
-        if (element === chart) {
-          if (!chart.hasAttribute("data-wheel-scrub") && Math.abs(window.scrollY - uvManualScrollY) > 48) restoreUVScroll();
-          if (!manualUV && !chart.hasAttribute("data-wheel-scrub")) {
-            const position = (height - rect.top) / (height + rect.height);
-            const travel = limit((position - .46) / .20);
-            const minute = 2 + travel * 5;
-            if (minute !== uvMinute) selectUV(travel === 0 ? "shade" : "sun", minute);
-          }
-        } else if (element === closing) {
+        if (element === closing) {
           closing.style.setProperty("--ink-left", (1 - limit((height - rect.top) / (height * .38))).toFixed(4));
         } else if (element === desk) {
           paper.style.transform = "translateY(" + (toGo * 34).toFixed(2) + "px) rotate(" + (-toGo * 4).toFixed(3) + "deg)";
@@ -426,7 +474,7 @@ if (window.gsap) {
         }
         schedule();
       }, {rootMargin:"60px"});
-      for (const element of [chart, desk, closing]) observer.observe(element);
+      for (const element of [desk, closing]) observer.observe(element);
     }
     window.addEventListener("scroll", schedule, {passive:true});
     window.addEventListener("resize", schedule);
