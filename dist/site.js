@@ -230,7 +230,9 @@ function paintChapters() {
   if (pinnedUV) {
     const distance = uvTrack.offsetHeight - uvLayout.offsetHeight;
     const travelled = uvPinTop - uvTrack.getBoundingClientRect().top;
-    progress = clampProgress((travelled / Math.max(1, distance) - .04) / .72);
+    // Keep the rise short and use the remaining sticky travel to read the completed result.
+    const riseDistance = Math.max(160, Math.min(230, innerHeight * .25));
+    progress = clampProgress((travelled - 14) / riseDistance);
     active = travelled >= 0 && travelled < distance;
     if (manualUV && (sectionBox.bottom < mast.bottom || sectionBox.top >= innerHeight)) restoreUVScroll();
   } else {
@@ -240,7 +242,7 @@ function paintChapters() {
     if (Math.abs(scrollY - uvManualScrollY) > 48) restoreUVScroll();
   }
 
-  uvSection.toggleAttribute("data-uv-in-progress", active && progress < 1);
+  uvSection.toggleAttribute("data-uv-in-progress", active);
   const minute = uvStates.shade.minute + progress * (uvStates.sun.minute - uvStates.shade.minute);
   if (!manualUV && minute !== uvMinute) selectUV(progress ? "sun" : "shade", minute);
 }

@@ -12,11 +12,13 @@ function postureScrollRange(practice, stage, track) {
   document.querySelectorAll("[data-posture]").forEach(setup);
 
   if ("IntersectionObserver" in window) {
-    const traceObserver = new IntersectionObserver(entries => {
+    const observeTrace = (threshold, rootMargin) => new IntersectionObserver(entries => {
       for (const entry of entries) {
-        entry.target.toggleAttribute("data-traced", entry.intersectionRatio >= .55);
+        entry.target.toggleAttribute("data-traced", entry.intersectionRatio >= threshold);
       }
-    }, { rootMargin: "-64px 0px -64px 0px", threshold: .55 });
+    }, {rootMargin, threshold});
+    const postureTrace = observeTrace(.55, "-64px 0px -64px 0px");
+    const daylightTrace = observeTrace(.99, "-64px 0px -12% 0px");
     document.querySelectorAll(".posture-library").forEach(library => {
       library.setAttribute("data-trace-ready", "");
       library.querySelectorAll("[data-posture-diagram], .daylight-art").forEach(plate => {
@@ -26,7 +28,7 @@ function postureScrollRange(practice, stage, track) {
           pulse.classList.replace("posture-trace", "posture-trace-pulse");
           trace.after(pulse);
         }
-        traceObserver.observe(plate);
+        (trace ? postureTrace : daylightTrace).observe(plate);
       });
     });
   }

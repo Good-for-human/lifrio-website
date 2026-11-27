@@ -407,8 +407,9 @@ main details:not([open]) > :not(summary) { display: none; }
     }
     .daylight-context .daylight-art .posture-trace,
     .daylight-context .daylight-highlight {
-      animation-range: entry 72% cover 51%;
+      animation-range: entry 100% cover 53%;
     }
+    .daylight-context .daylight-art { view-timeline-inset: var(--mast-height) 12svh; }
     .daylight-context .daylight-highlight {
       animation-name: daylight-focus;
       animation-fill-mode: both;
@@ -518,11 +519,11 @@ main details:not([open]) > :not(summary) { display: none; }
   #film .wear-story { padding-block-start: calc(var(--mobile-chapter-pad) + .65rem); }
   .daylight-layout, .analysis-layout, .engineering-layout { gap: 1.4rem; }
   .daylight-copy p { margin-block: .75rem 1rem; }
-  #uv[data-uv-pin] { display: block; }
+  #uv[data-uv-pin] { display: block; padding-block-end: 1.35rem; }
   #uv[data-uv-pin] .uv-track::after {
     content: "";
     display: block;
-    height: clamp(18rem, 47svh, 28rem);
+    height: clamp(39rem, 92svh, 50rem);
   }
   #uv[data-uv-pin] .daylight-layout { position: sticky; top: var(--uv-pin-top, 76px); }
   #uv .daylight-layout { gap: .85rem; }
