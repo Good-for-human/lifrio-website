@@ -22,7 +22,11 @@ html[data-story-steering] { overflow-anchor: none; }
 .mast-inner { min-height: var(--mast-height); }
 main > section { min-height: var(--chapter); }
 .hero { min-height: 0; height: var(--chapter); }
+.hero-art > .film-layer { object-position: 84% center; }
 .hero-content { inset-inline-start: max(6.25%, calc((100% - 1376px) / 2)); }
+@media (max-width: 680px), (max-width: 1000px) and (max-aspect-ratio: 1/1) {
+  .hero-art > .film-layer { object-position: center 68%; }
+}
 .foot-inner { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--gutter); }
 .foot-inner > span { margin: 0; }
 .foot-top { text-align: end; }
@@ -519,16 +523,18 @@ main details:not([open]) > :not(summary) { display: none; }
   #film .wear-story { padding-block-start: calc(var(--mobile-chapter-pad) + .65rem); }
   .daylight-layout, .analysis-layout, .engineering-layout { gap: 1.4rem; }
   .daylight-copy p { margin-block: .75rem 1rem; }
-  #uv[data-uv-pin] { display: block; padding-block-end: 1.35rem; }
+  #uv[data-uv-pin] { display: block; padding-block-end: .5rem; }
   #uv[data-uv-pin] .uv-track::after {
     content: "";
     display: block;
-    height: clamp(39rem, 92svh, 50rem);
+    height: clamp(36rem, 85svh, 46rem);
   }
   #uv[data-uv-pin] .daylight-layout { position: sticky; top: var(--uv-pin-top, 76px); }
   #uv .daylight-layout { gap: .85rem; }
   #uv .daylight-copy h2 { font-size: clamp(2.65rem, 8vw, 3.45rem); }
   #uv .daylight-copy p { margin-block: .45rem .7rem; line-height: 1.4; }
+  #daylight-health { padding-block-start: 1.25rem; }
+  #daylight-health .posture-library header { margin-bottom: 1rem; }
   .pose-demo .study-header { gap: .35rem; margin-bottom: .25rem; }
   .pose-demo .study-header h2 { font-size: clamp(2.35rem, 7vw, 3.25rem); }
   .pose-demo .study-header p { font-size: .9rem; line-height: 1.35; }
