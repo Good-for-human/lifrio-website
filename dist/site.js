@@ -59,6 +59,12 @@ const turn = document.getElementById("turn-card");
 const scene = document.getElementById("card-landscape");
 const status = document.getElementById("postcard-status");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+const heroPhoto = document.querySelector(".hero-photo");
+if (heroPhoto && !reduced.matches) {
+  heroPhoto.decode().then(() => {
+    heroPhoto.parentElement.setAttribute("data-sweep", "");
+  }).catch(() => {});
+}
 const save = document.getElementById("save-postcard");
 let current = "japan";
 let requestedPlace = current;
