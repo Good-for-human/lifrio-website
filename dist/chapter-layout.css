@@ -27,6 +27,13 @@ main > section { min-height: var(--chapter); }
 @media (max-width: 680px), (max-width: 1000px) and (max-aspect-ratio: 1/1) {
   .hero-art > .film-layer { object-position: center 68%; }
 }
+@media (min-width: 1001px) and (min-aspect-ratio: 21/10) {
+  .hero-art img, .hero-art > .film-layer { object-fit: contain; object-position: right center; }
+  .hero::after {
+    --hero-media-start: calc(100% - (100svh - var(--mast-height)) * 1.77778);
+    background: linear-gradient(90deg, #0a140c max(12%, var(--hero-media-start)), transparent max(27%, calc(var(--hero-media-start) + 10%)));
+  }
+}
 .foot-inner { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--gutter); }
 .foot-inner > span { margin: 0; }
 .foot-top { text-align: end; }
